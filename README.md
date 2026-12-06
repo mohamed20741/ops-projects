@@ -13,7 +13,9 @@ Live demo: https://cashier-erp.vercel.app (demo login: demo@sandouq.app / Sandou
 
 ## Raseed · رصيد
 
-Multi-location inventory with channel orders for a retailer selling on Zid, Salla, Shopify and its own store. React 18, TypeScript, Supabase, Vercel.
+Multi-location inventory with channel orders for a retailer, with warehouse, showrooms and distribution vans on one stock picture. React 18, TypeScript, Supabase, Vercel.
+
+Shopify integration tested end to end against a development store. Zid and Salla are not connected yet, and their order rows in the demo are example data.
 
 Live demo: https://raseed-inventory.vercel.app (demo mode: any email, any password of 4+ characters, pick a role)
 
