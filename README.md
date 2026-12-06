@@ -1,6 +1,6 @@
 # Operations software · Mohamed Elsayed
 
-Working tools for retail and warehouse operations. Live showcase: https://mohamed20741.github.io/ops-projects/
+Working tools for retail and warehouse operations. Live showcase: https://mohamed20741.github.io/ops-projects/ (also served at https://mohamed-elsayed-operations.vercel.app)
 
 ## Sandouq · صندوق
 
