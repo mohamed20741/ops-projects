@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Elsayed · Operations software</title>
+<meta name="description" content="Working tools for retail and warehouse operations: a cashier and branch inventory system, a multi-channel inventory platform, and operations dashboards.">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --line:#242c38;
+    --ink:#e8edf4; --muted:#9aa7b8; --accent:#e0483c; --accent2:#2f9e6e;
+    --radius:14px; --max:1080px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic",sans-serif;}
+  a{color:var(--ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+  h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.02em}
+  .lede{color:var(--muted);max-width:62ch;font-size:18px}
+  .ar{direction:rtl;text-align:right;color:var(--muted);font-size:15px;margin-top:14px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{background:transparent}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
+  .card .top{padding:26px 26px 0}
+  .card h3{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:15px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 10px}
+  .body{padding:18px 26px 24px}
+  ul{margin:0;padding-left:18px}
+  li{margin:6px 0;color:#cfd8e3}
+  .shots{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+  .shots img{display:block;width:100%;height:auto;background:var(--panel2)}
+  .shots.two{grid-template-columns:1fr 1fr}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .mini{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .mini h4{margin:0 0 6px;font-size:17px}
+  .mini p{margin:0;color:var(--muted);font-size:14.5px}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:14px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  @media (max-width:720px){.shots.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Operations &amp; logistics · Egypt</div>
+    <h1>I run warehouse operations, and I build the tools they need.</h1>
+    <p class="lede">Seven years across 3PL, e-commerce fulfilment, retail distribution and last-mile delivery. These are working systems I designed and built: a cashier and branch inventory app, a multi-channel inventory platform, and operations dashboards.</p>
+    <p class="ar">أنظمة تشغيل بنيتها بنفسي: كاشير ومخزون للفروع، منصة مخزون متعدد القنوات، ولوحات مؤشرات للتشغيل.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/mohamed-elsayed-abdelazeem">LinkedIn</a>
+      <a class="btn" href="mailto:mohamed20741@gmail.com">mohamed20741@gmail.com</a>
+      <a class="btn ghost" href="https://mohamed-elsayed-operations.vercel.app">Full profile</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Applications</h2><span class="note">Live demos, demo data only</span></div>
+
+    <article class="card">
+      <div class="top">
+        <h3>Sandouq · صندوق</h3>
+        <div class="sub">Point of sale and branch inventory for small retail chains, Arabic RTL.</div>
+        <div class="tags"><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Supabase</span><span class="tag">Vercel</span></div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>POS with barcode search, line discounts, cash and card, printable invoice and returns against the original sale.</li>
+          <li>Stock per location: store and showroom quantities, low-stock thresholds, adjustments with a reason.</li>
+          <li>Branch transfers approved by the sender and confirmed by the receiver, so stock never moves on one person's word.</li>
+          <li>Roles for admin, branch manager and cashier, enforced in the database with row-level security.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="https://cashier-erp.vercel.app">Open the live demo</a>
+          <span class="note">Demo login: demo@sandouq.app / Sandouq2026</span>
+        </div>
+      </div>
+      <div class="shots two">
+        <img src="screens/sandouq-pos.png" alt="Sandouq point of sale screen" onerror="this.style.display='none'">
+        <img src="screens/sandouq-dashboard.png" alt="Sandouq dashboard with daily sales and payment split" onerror="this.style.display='none'">
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>Raseed · رصيد</h3>
+        <div class="sub">Multi-location inventory with channel orders, built for a Saudi retailer selling on Zid, Salla, Shopify and its own store.</div>
+        <div class="tags"><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Supabase</span><span class="tag">Channel sync</span><span class="tag">Vercel</span></div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>One balance per location with reservation and no negative stock, across warehouse, showrooms and distribution vans.</li>
+          <li>Receiving, issuing, transfers and stock counts written to an append-only movement ledger that cannot be edited.</li>
+          <li>Product, stock and order sync with Zid, Salla and Shopify. Shopify is tested on a development store; Zid and Salla connect through their webhooks.</li>
+          <li>Role and location permissions, audit log, Arabic RTL interface.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="https://raseed-inventory.vercel.app">Open the live demo</a>
+          <span class="note">Demo mode: any email, any password of 4+ characters, pick a role.</span>
+        </div>
+      </div>
+      <div class="shots two">
+        <img src="screens/raseed-dashboard.png" alt="Raseed dashboard with stock value and order movement" onerror="this.style.display='none'">
+        <img src="screens/raseed-orders.png" alt="Raseed channel orders from Shopify, Zid and Salla" onerror="this.style.display='none'">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Operations tools</h2></div>
+    <div class="grid">
+      <div class="mini">
+        <h4>Operations KPI scorecard and orders dashboard</h4>
+        <p>A React dashboard that scores a site on late orders, units per hour, skips and shorts, and inventory defects, with a weighted score and targets per metric.</p>
+      </div>
+      <div class="mini">
+        <h4>Marketing performance command center</h4>
+        <p>Google Sheets, Apps Script and Chart.js: spend, revenue and return on spend in one view, with the recommendations written next to the numbers.</p>
+      </div>
+      <div class="mini">
+        <h4>Error control tower</h4>
+        <p>An AppSheet dashboard tracking operational errors across 30+ stores, so quality, HR and operations see the same picture.</p>
+      </div>
+      <div class="mini">
+        <h4>Team leader evaluation system</h4>
+        <p>Skills, work quality and leadership scoring with charts, reminders and PDF reports, used for review cycles.</p>
+      </div>
+      <div class="mini">
+        <h4>Inbound vendor PO tracking</h4>
+        <p>One view of purchase orders and vendor deliveries, so delayed shipments and follow-ups stop living in someone's inbox.</p>
+      </div>
+      <div class="mini">
+        <h4>Inventory and KPI dashboard</h4>
+        <p>Shared stock tracking with live KPIs for stock accuracy, order cycle time and productivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Mohamed Elsayed · <a href="https://www.linkedin.com/in/mohamed-elsayed-abdelazeem">LinkedIn</a> · <a href="mailto:mohamed20741@gmail.com">mohamed20741@gmail.com</a></div>
+    <div class="note">Screens and numbers in the demos are test data, not measured business results.</div>
+  </div>
+</footer>
+
+</body>
+</html>
