@@ -38,16 +38,30 @@
   .mark{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:700}
   h1{font-size:20px;margin:0;letter-spacing:-.01em}
   .role{color:var(--muted);font-size:13.5px}
-  nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-  nav.tabs button{
-    flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);
-    padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap
+  nav.tabs{
+    display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding:6px 0 8px;
+    position:sticky;top:0;background:var(--bg);z-index:5;-webkit-overflow-scrolling:touch
   }
-  nav.tabs button[aria-selected="true"]{background:var(--panel2);border-color:var(--line);color:var(--ink)}
-  nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  nav.tabs a.tab{
+    flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);
+    padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;
+    text-decoration:none
+  }
+  nav.tabs a.tab:hover{color:var(--ink);text-decoration:none}
+  nav.tabs a.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   main{padding:26px 0 40px}
-  .panel{display:none}
-  .panel.active{display:block;animation:fade .18s ease-in}
+  /* Tabs work without JavaScript: the panel named in the URL is the one shown,
+     and the overview is the default when the URL names no panel. */
+  .panel{display:none;scroll-margin-top:74px}
+  .panel:target{display:block;animation:fade .18s ease-in}
+  body:not(:has(.panel:target)) #overview{display:block}
+  nav.tabs a.tab[href="#overview"]{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+  body:has(.panel:target) nav.tabs a.tab[href="#overview"]{background:transparent;border-color:transparent;color:var(--muted)}
+  body:has(#apps:target) nav.tabs a.tab[href="#apps"],
+  body:has(#sandouq:target) nav.tabs a.tab[href="#sandouq"],
+  body:has(#raseed:target) nav.tabs a.tab[href="#raseed"],
+  body:has(#tools:target) nav.tabs a.tab[href="#tools"],
+  body:has(#contact:target) nav.tabs a.tab[href="#contact"]{background:var(--panel2);border-color:var(--line);color:var(--ink)}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   h2{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
   .lede{color:var(--muted);max-width:64ch}
@@ -84,6 +98,8 @@
   .app h4{margin:0;font-size:17px;letter-spacing:-.01em}
   .app p{margin:0;color:var(--muted);font-size:14.5px}
   .app .go{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+  .app .badge{display:inline-block;vertical-align:middle;margin-inline-start:8px;font-size:11.5px;font-weight:600;
+    border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:2px 9px;letter-spacing:0}
   @media (max-width:720px){.shots.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -98,20 +114,20 @@
         <div class="role">Operations &amp; logistics · Cairo, Egypt</div>
       </div>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Sections">
-      <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
-      <button role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false">Apps</button>
-      <button role="tab" id="t-sandouq" aria-controls="p-sandouq" aria-selected="false">Sandouq · صندوق</button>
-      <button role="tab" id="t-raseed" aria-controls="p-raseed" aria-selected="false">Raseed · رصيد</button>
-      <button role="tab" id="t-tools" aria-controls="p-tools" aria-selected="false">Dashboards &amp; tools</button>
-      <button role="tab" id="t-contact" aria-controls="p-contact" aria-selected="false">Contact &amp; CV</button>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#overview">Overview</a>
+      <a class="tab" href="#apps">Apps</a>
+      <a class="tab" href="#sandouq">Sandouq · صندوق</a>
+      <a class="tab" href="#raseed">Raseed · رصيد</a>
+      <a class="tab" href="#tools">Dashboards &amp; tools</a>
+      <a class="tab" href="#contact">Contact &amp; CV</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section class="panel active" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+  <section class="panel" id="overview">
     <h2>I run warehouse operations, and I build the tools they need.</h2>
     <p class="lede">Seven years across 3PL, e-commerce fulfilment, omni-channel distribution and last-mile delivery, in Egypt and Saudi Arabia. I lead teams on the floor and build the working software behind them: five live apps for retail, clinics and pharmacies, and the dashboards operations managers ask for.</p>
     <p class="ar">سبع سنوات في تشغيل المخازن والتنفيذ والتوزيع في مصر والسعودية، مع أدوات عملية بنيتها بنفسي لتشغيل الفرق.</p>
@@ -145,9 +161,9 @@
     </div>
   </section>
 
-  <section class="panel" id="p-apps" role="tabpanel" aria-labelledby="t-apps" hidden>
+  <section class="panel" id="apps">
     <h2>Apps I built and run</h2>
-    <p class="lede">Five working systems for retail, clinics and pharmacies, in Arabic where the people using them are Arabic-speaking. Each one is live and open to try. The screenshots come from the apps themselves, and the numbers in them are test data.</p>
+    <p class="lede">Five working systems for retail, clinics and pharmacies, in Arabic where the people using them are Arabic-speaking. All five are live and open to try. The screenshots come from the apps themselves, and the numbers in them are test data.</p>
     <div class="apps">
       <article class="app">
         <img src="assets/app-sandouq.jpg" alt="Sandouq dashboard: today's sales, payment mix, stock value and low-stock alerts" loading="lazy">
@@ -192,7 +208,7 @@
     </div>
   </section>
 
-  <section class="panel" id="p-sandouq" role="tabpanel" aria-labelledby="t-sandouq" hidden>
+  <section class="panel" id="sandouq">
     <h2>Sandouq · صندوق</h2>
     <p class="lede">Point of sale and branch inventory for small retail chains, Arabic RTL. Sell at the counter, keep one stock picture per branch, and move goods between branches without losing count.</p>
     <p class="ar">نظام كاشير ومخزون عربي لمتاجر التجزئة الصغيرة: بيع على الكاشير، رصيد لكل فرع، وتحويل بين الفروع بموافقة الطرفين.</p>
@@ -214,7 +230,7 @@
     </div>
   </section>
 
-  <section class="panel" id="p-raseed" role="tabpanel" aria-labelledby="t-raseed" hidden>
+  <section class="panel" id="raseed">
     <h2>Raseed · رصيد</h2>
     <p class="lede">Multi-location inventory with channel orders, designed for Saudi retailers selling on Zid, Salla, Shopify and their own store: warehouse, showrooms and distribution vans on one stock picture.</p>
     
@@ -235,7 +251,7 @@
     </div>
   </section>
 
-  <section class="panel" id="p-tools" role="tabpanel" aria-labelledby="t-tools" hidden>
+  <section class="panel" id="tools">
     <h2>Dashboards &amp; operations tools</h2>
     <p class="lede">The tools I built because the daily work needed them: error tracking, performance reviews, inbound coordination and KPI reporting.</p>
     <div class="grid">
@@ -249,7 +265,7 @@
     </div>
   </section>
 
-  <section class="panel" id="p-contact" role="tabpanel" aria-labelledby="t-contact" hidden>
+  <section class="panel" id="contact">
     <h2>Contact</h2>
     <p class="lede">Open to warehouse, fulfilment and operations roles in Egypt and the Gulf, and to conversations about inventory or POS software for retail.</p>
     <div class="cta">
@@ -269,33 +285,5 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs [role="tab"]'));
-  function select(tab){
-    tabs.forEach(function(t){
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      if(p){ p.classList.toggle('active', on); if(on){ p.removeAttribute('hidden'); } else { p.setAttribute('hidden',''); } }
-    });
-    if(history.replaceState){ history.replaceState(null,'','#'+tab.id.replace(/^t-/,'')); }
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click', function(){ select(t); });
-    t.addEventListener('keydown', function(e){
-      var k = e.key, n = null;
-      if(k === 'ArrowRight'){ n = tabs[(i+1)%tabs.length]; }
-      if(k === 'ArrowLeft'){ n = tabs[(i-1+tabs.length)%tabs.length]; }
-      if(n){ e.preventDefault(); n.focus(); select(n); }
-    });
-  });
-  var h = (location.hash||'').replace('#','');
-  if(h){
-    var t = document.getElementById('t-'+h);
-    if(t){ select(t); }
-  }
-})();
-</script>
 </body>
   </html>

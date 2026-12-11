@@ -24,4 +24,4 @@ Screens and numbers in the demos are test data, not measured business results.
 
 ## Page
 
-One tabbed page: Overview, Apps, Sandouq, Raseed, Dashboards & tools, Contact & CV. Screenshots live in `assets/` and are captured from the running apps.
+One page with six sections, navigable without JavaScript: Overview, Apps, Sandouq, Raseed, Dashboards & tools, Contact & CV. Each section has its own URL (`#apps`, `#contact`, ...) and the overview is the default when the URL names none. Screenshots live in `assets/` and are captured from the running apps.
