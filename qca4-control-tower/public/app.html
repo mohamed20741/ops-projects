@@ -8,6 +8,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .card,.sc-panel,.tablewrap{min-width:0}
 .kpiMobile,.histMobile{display:none}
 @media(max-width:700px){
+  .app{grid-template-columns:1fr!important;min-width:0;width:100%;max-width:100vw}
+  .side{min-width:0;max-width:100vw;overflow:hidden}
+  .nav{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .main{min-width:0;width:100%;max-width:100vw}
+  .content{max-width:100%;padding:14px}
   .actions{gap:6px}
   .actions select{max-width:150px}
   .grid{grid-template-columns:1fr!important;gap:9px}
@@ -20,8 +25,9 @@ html,body{max-width:100%;overflow-x:hidden}
   .bubble{width:26px;height:26px;flex:none;font-size:12px}
   .section{flex-wrap:wrap}
   .kpiTableWrap,.histTableWrap{display:none}
-  .kpiMobile{display:grid;gap:10px}
-  .histMobile{display:grid;gap:8px}
+  .kpiMobile{display:grid;gap:10px;width:100%;max-width:100%}
+  .kpiMobile>div{width:100%;max-width:100%;box-sizing:border-box}
+  .histMobile{display:grid;gap:8px;width:100%;max-width:100%}
   table{min-width:520px}
 }
 </style>
