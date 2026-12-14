@@ -3,6 +3,12 @@
    STORE KPI scorecard. Replaces the localStorage demo layer.
    ========================================================================== */
 
+/* Western digits everywhere: Arabic-Indic ٠ and ٥ read as blanks/circles at phone size. */
+fmt = function (n) {
+  const v = Number(n || 0);
+  return (isFinite(v) ? v : 0).toLocaleString('en-US', { maximumFractionDigits: 1 });
+};
+
 let kpiWeeks = [];
 let kpiSel = null;
 let branchIds = {};
@@ -256,9 +262,14 @@ function scorecardView() {
     + '<button class="primary" onclick="openKpiForm()">＋ ' + t('إدخال / تعديل الأسبوع', 'Enter / edit week') + '</button></div></div>'
 
     + '<div class="grid">'
-    + '<div class="card"><div class="kpi"><div><div class="label">' + t('النتيجة', 'Score') + '</div>'
+    + '<div class="card"><div class="kpi"><div><div class="label">' + t('النتيجة (من 55)', 'Score (of 55)') + '</div>'
     + '<div class="num" style="color:' + ((sc.available ? sc.earned / sc.available : 0) >= 0.8 ? 'var(--green)' : (sc.available ? sc.earned / sc.available : 0) >= KPI_FLOOR / KPI_MAX ? 'var(--amber)' : 'var(--red)') + '">' + fmt(sc.earned) + '<span style="font-size:15px;color:var(--muted)"> / ' + fmt(KPI_MAX) + '</span></div>'
-    + '<div class="sub">' + esc(weekLabel(w)) + '</div></div><div class="bubble">◉</div></div></div>'
+    + '<div class="sub">' + esc(weekLabel(w)) + '</div>'
+    + '<div class="sub" style="margin-top:6px;color:var(--ink);font-weight:700">' + fmt(sc.earned) + ' / ' + fmt(sc.available) + ' ' + t('من النقاط المقاسة', 'of the measured points') + '</div>'
+    + (KPI_MAX - sc.available > 0
+        ? '<div class="sub" style="color:#B54708;font-weight:700">' + fmt(KPI_MAX - sc.available) + ' ' + t('غير مقاسة', 'not measured') + ' (' + sc.rows.filter(function(r){return r.points === null;}).length + ' ' + t('مؤشرات', 'KPIs') + ')</div>'
+        : '')
+    + '</div><div class="bubble">◉</div></div></div>'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('أرضية البيسلاين', 'Baseline floor') + '</div><div class="num">' + fmt(KPI_FLOOR) + '</div>'
     + '<div class="sub">' + t('كل المؤشرات عند البيسلاين', 'All seven at baseline') + '</div></div><div class="bubble">▤</div></div></div>'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('نقاط مفقودة', 'Points lost') + '</div><div class="num" style="color:' + (sc.lost > 0 ? 'var(--red)' : 'var(--green)') + '">' + fmt(sc.lost) + '</div>'
