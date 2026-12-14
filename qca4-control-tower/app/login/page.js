@@ -31,8 +31,8 @@ export default function Login() {
   }
 
   return (
-    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#14263d', fontFamily: 'Inter,"Segoe UI",Tahoma,Arial,sans-serif', padding: 16 }}>
-      <form onSubmit={submit} style={{ width: 'min(400px,100%)', background: '#fff', borderRadius: 16, padding: 26, boxShadow: '0 18px 50px #0a162a66' }}>
+    <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#14263d', fontFamily: 'Inter,"Segoe UI",Tahoma,Arial,sans-serif', padding: 18, boxSizing: 'border-box' }}>
+      <form onSubmit={submit} style={{ width: '100%', maxWidth: 380, background: '#fff', borderRadius: 16, padding: 22, boxShadow: '0 18px 50px #0a162a66', boxSizing: 'border-box' }}>
         <div style={{ fontSize: 13, letterSpacing: 1.4, color: '#718096', fontWeight: 800 }}>DARK STORE</div>
         <h1 style={{ fontSize: 20, margin: '6px 0 4px', color: '#182433' }}>Operations Control Tower</h1>
         <p style={{ fontSize: 12.5, color: '#718096', margin: '0 0 18px' }}>تسجيل الدخول للمتابعة · Sign in to continue</p>
