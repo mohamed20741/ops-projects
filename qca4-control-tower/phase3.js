@@ -270,14 +270,49 @@ function scorecardView() {
 
     + '<div class="section"><div><h2>' + t('المؤشرات مقابل الهدف والبيسلاين', 'KPIs against target and baseline') + '</h2>'
     + '<p>' + t('الوزن: عند الهدف / عند البيسلاين', 'Weight shown as at target / at baseline') + '</p></div></div>'
-    + '<div class="tablewrap"><table class="kpiTable"><thead><tr>'
+    + '<div class="tablewrap kpiTableWrap"><table class="kpiTable"><thead><tr>'
     + '<th>' + t('المؤشر', 'KPI') + '</th><th class="num">' + t('الفعلي', 'Actual') + '</th><th class="num">' + t('الهدف', 'Target') + '</th>'
     + '<th class="num">' + t('البيسلاين', 'Baseline') + '</th><th class="num">' + t('الوزن', 'Weight') + '</th>'
     + '<th class="num">' + t('النقاط', 'Points') + '</th><th>' + t('التقدم', 'Progress') + '</th><th class="num">' + t('الفارق عن الهدف', 'Gap to target') + '</th>'
     + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<div class="kpiMobile">' + sc.rows.map(function(r){
+        const st = r.status;
+        const pillCls = st === 'target' ? 'good' : st === 'below' ? 'critical' : st === 'unmeasured' ? 'neutral' : 'warning';
+        const pts = r.points === null ? '—' : fmt(r.points) + ' / ' + fmt(r.spec.wTarget);
+        const gapV = (r.actual === null || !isFinite(Number(r.actual))) ? '—' : fmtKpi(r.spec, Number(r.actual) - r.spec.target);
+        const barPct2 = r.ratio === null ? 0 : Math.round(r.ratio * 100);
+        const barCol = st === 'target' ? 'var(--green)' : st === 'below' ? 'var(--red)' : 'var(--orange)';
+        const cellm = function(ar, en, val, strong){
+          return '<div><div style="font-size:10px;color:var(--muted)">' + esc(t(ar, en)) + '</div>'
+            + '<div style="font-size:12.5px;' + (strong ? 'font-weight:800' : 'font-weight:600') + '">' + val + '</div></div>';
+        };
+        return '<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+          + '<b style="font-size:13px">' + esc(t(r.spec.ar, r.spec.en)) + '</b>'
+          + '<span class="pill ' + pillCls + '">' + pts + '</span></div>'
+          + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:9px">'
+          + cellm('الفعلي', 'Actual', fmtKpi(r.spec, r.actual), true)
+          + cellm('الهدف', 'Target', fmtKpi(r.spec, r.spec.target, true), false)
+          + cellm('البيسلاين', 'Baseline', fmtKpi(r.spec, r.spec.baseline, true), false)
+          + cellm('الفارق عن الهدف', 'Gap to target', gapV, false)
+          + '</div>'
+          + '<div class="track" style="margin-top:9px"><div class="fill" style="width:' + barPct2 + '%;background:' + barCol + '"></div></div>'
+          + '</div>';
+      }).join('') + '</div>'
 
     + '<div class="section"><div><h2>' + t('سجل الأسابيع', 'Week history') + '</h2><p>' + t('النتيجة الكلية لكل أسبوع مسجل', 'Total score for each recorded week') + '</p></div></div>'
-    + '<div class="tablewrap"><table><thead><tr><th>' + t('الأسبوع', 'Week') + '</th><th class="num">' + t('النتيجة', 'Score') + '</th><th class="num">' + t('المفقود', 'Lost') + '</th><th>' + t('الحالة', 'Status') + '</th></tr></thead><tbody>' + history + '</tbody></table></div>'
+    + '<div class="tablewrap histTableWrap"><table><thead><tr><th>' + t('الأسبوع', 'Week') + '</th><th class="num">' + t('النتيجة', 'Score') + '</th><th class="num">' + t('المفقود', 'Lost') + '</th><th>' + t('الحالة', 'Status') + '</th></tr></thead><tbody>' + history + '</tbody></table></div>'
+    + '<div class="histMobile">' + kpiWeeks.slice().reverse().map(function(h){
+        const hs = scoreWeekClient(h);
+        const ratio = hs.available ? hs.earned / hs.available : 0;
+        const floorRatio = KPI_FLOOR / KPI_MAX;
+        const cls = ratio >= 0.8 ? 'good' : ratio >= floorRatio ? 'warning' : 'critical';
+        const txt = ratio >= 0.8 ? t('قوي', 'Strong') : ratio >= floorRatio ? t('فوق البيسلاين', 'Above baseline') : t('تحت البيسلاين', 'Below baseline');
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff">'
+          + '<span style="font-size:12px">' + esc(weekLabel(h)) + '</span>'
+          + '<span style="font-size:12.5px"><b>' + fmt(hs.earned) + '</b> / ' + fmt(KPI_MAX) + '</span>'
+          + '<span class="pill ' + cls + '">' + txt + '</span></div>';
+      }).join('') + '</div>'
 
     + '<p class="small muted" style="margin-top:12px">'
     + t('الهدف والبيسلاين والوزن مأخوذة من ورقة STORE KPIs. النتيجة = وزن البيسلاين + (الفرق بين الوزنين × نسبة التقدم بين البيسلاين والهدف)، بحد أدنى صفر وحد أقصى وزن الهدف. مجموع أوزان الأهداف 55 وأوزان البيسلاين 33.',
