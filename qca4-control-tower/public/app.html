@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dark Store | Operations Control Tower</title><style>
+:root{--navy:#14263d;--navy2:#203a59;--orange:#e87932;--bg:#f3f5f8;--card:#fff;--ink:#182433;--muted:#718096;--line:#e5eaf0;--red:#c83e4d;--amber:#c88719;--green:#21845b;--shadow:0 8px 24px #172b440d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--navy);color:#fff;padding:22px 15px;position:sticky;top:0;height:100vh}.brand{font-size:18px;font-weight:850;letter-spacing:.4px;padding:4px 10px 24px}.brand small{display:block;color:#aebed0;font-size:10px;letter-spacing:1.2px;margin-top:5px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#c6d2df;text-align:start;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav .ico{display:inline-block;width:27px}.sidefoot{position:absolute;bottom:20px;left:18px;right:18px;color:#9eb0c4;font-size:11px;line-height:1.7}.main{min-width:0}.top{background:#fff;border-bottom:1px solid var(--line);padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.top h1{font-size:19px;margin:0}.top p{font-size:12px;color:var(--muted);margin:4px 0 0}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.primary{background:var(--orange);color:#fff}.ghost{background:#eef2f6;color:var(--navy)}.content{padding:23px 26px;max-width:1600px;margin:auto}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.filters select,.filters input{background:#fff;border:1px solid var(--line);padding:9px 11px;border-radius:9px;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);min-width:0}.kpi{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.kpi .label{font-size:12px;color:var(--muted)}.kpi .num{font-size:27px;font-weight:800;margin-top:8px}.kpi .sub{font-size:11px;color:var(--muted);margin-top:4px}.bubble{width:35px;height:35px;border-radius:10px;background:#fef0e7;color:var(--orange);display:grid;place-items:center;font-weight:800}.section{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px;gap:10px}.section h2{font-size:15px;margin:0}.section p{font-size:11px;color:var(--muted);margin:4px 0 0}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.bars{display:grid;gap:13px;margin-top:18px}.barrow{display:grid;grid-template-columns:95px 1fr 42px;gap:10px;align-items:center;font-size:12px}.track{height:9px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--orange)}.risklist{display:grid;gap:10px}.risk{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.pill{font-size:10px;font-weight:750;border-radius:30px;padding:5px 8px;white-space:nowrap}.critical{background:#fde9eb;color:var(--red)}.warning{background:#fff3db;color:#9c6509}.good{background:#e4f5ed;color:var(--green)}.neutral{background:#edf1f5;color:#526174}.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:720px;font-size:12px}th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}th{background:#f8fafc;color:#66758a;font-size:11px}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:30px}.rowbtn{padding:6px 9px;background:#eef2f6;color:var(--navy);font-size:11px;margin-inline-end:4px}.notice{background:#fff8eb;border:1px solid #f5dfb4;color:#76500d;padding:11px 13px;border-radius:10px;font-size:11px;margin-bottom:15px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#10223888;display:grid;place-items:center;padding:15px;z-index:20}.dialog{background:#fff;width:min(680px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:20px}.dialog h3{margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;font-size:11px;color:#59687b}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink)}.field.full{grid-column:1/-1}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:20px;left:20px;background:#14263d;color:#fff;padding:12px 16px;border-radius:9px;z-index:30;font-size:12px}.ltr{direction:ltr;text-align:left}.muted{color:var(--muted)}.small{font-size:11px}.brief{line-height:1.9;font-size:13px}.lang{min-width:62px}.mobilemenu{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:700px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px}.brand{padding:2px 7px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.sidefoot{display:none}.top{position:relative;padding:13px 15px}.top h1{font-size:16px}.content{padding:15px}.grid{gap:9px}.card{padding:12px}.kpi .num{font-size:22px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .ghost{display:none}}
+</style></head><body><div class="app"><aside class="side"><div class="brand">DARK STORE <small>OPERATIONS CONTROL TOWER</small></div><nav class="nav" id="nav"></nav><div class="sidefoot">Manual Operations Workspace<br>Server database · single sign-in</div></aside><main class="main"><header class="top"><div><h1 id="pageTitle">لوحة التحكم التنفيذية</h1><p id="pageSub">نظرة موحدة على أداء ومخاطر الدارك ستور</p></div><div class="actions"><button class="ghost lang" id="langBtn">EN</button><button class="ghost" onclick="window.print()">⎙ <span data-i="print">طباعة التقرير</span></button><button class="primary" id="addBtn">＋ <span data-i="add">إضافة سجل</span></button></div></header><section class="content"><div class="notice" id="demoNotice">البيانات محفوظة على الخادم — أدخل بيانات التشغيل الفعلية قبل الاعتماد على المؤشرات.</div><div class="filters"><select id="branchFilter"><option value="all">كل الفروع</option><option>QCA4 – Sheikh Zayed</option><option>QCD5 – October Gardens</option></select><select id="shiftFilter"><option value="all">كل الشيفتات</option><option>Morning</option><option>Between</option><option>Night</option></select><input type="date" id="dateFilter" aria-label="Date filter"><button class="ghost" id="clearFilters">إعادة ضبط الفلاتر</button></div><div id="view"></div></section></main></div><div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+const today=new Date().toISOString().slice(0,10);const modules={dashboard:{ar:'لوحة التحكم',en:'Overview',icon:'▦'},late:{ar:'Late Slam',en:'Late Slam',icon:'◷'},staff:{ar:'التوظيف والقوى العاملة',en:'Recruitment & Manpower',icon:'♙'},racks:{ar:'سلامة الراكات',en:'Rack Safety',icon:'▤'},expiry:{ar:'مخاطر الصلاحية',en:'Expiry Control',icon:'◉'},actions:{ar:'الإجراءات التصحيحية',en:'Corrective Actions',icon:'✓'}};
+const demo={late:[{id:1,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Morning',total:98,late:3,cause:'Peak volume / ضغط الطلبات',owner:'Operations',notes:'Demo record'},{id:2,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Night',total:120,late:2,cause:'Location congestion',owner:'Night TL',notes:'Demo record'}],staff:[{id:3,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Morning',required:15,actual:12,vacancies:3,pipeline:5,joined:1,attrition:0,owner:'HR',notes:'Demo record'},{id:4,date:today,branch:'QCD5 – October Gardens',shift:'Between',required:12,actual:11,vacancies:1,pipeline:3,joined:0,attrition:1,owner:'HR',notes:'Demo record'}],racks:[{id:5,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Morning',location:'A-03 / Rack 12',type:'Tilted rack',severity:'Critical',owner:'Maintenance',due:today,status:'Open',action:'Isolate area and repair',notes:'Demo record'},{id:6,date:today,branch:'QCD5 – October Gardens',shift:'Night',location:'B-11 / Rack 04',type:'Overloaded',severity:'High',owner:'Operations',due:today,status:'In Progress',action:'Redistribute stock',notes:'Demo record'}],expiry:[{id:7,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Morning',sku:'ASIN-DEMO-01',product:'Fresh dairy item',location:'CH-02',expiry:new Date(Date.now()+5*86400000).toISOString().slice(0,10),qty:12,owner:'Inventory',status:'Quarantine',action:'Validate batch and isolate',notes:'Demo record'},{id:8,date:today,branch:'QCD5 – October Gardens',shift:'Between',sku:'SKU-DEMO-02',product:'Packaged grocery',location:'A-09',expiry:new Date(Date.now()+22*86400000).toISOString().slice(0,10),qty:24,owner:'Inventory',status:'Review',action:'FEFO review',notes:'Demo record'}],actions:[{id:9,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Morning',source:'Rack Safety',issue:'Tilted rack A-03',severity:'Critical',root:'Rack instability',capa:'Block location, unload safely and repair rack',owner:'Maintenance',due:today,progress:20,status:'Open',evidence:'',notes:'Demo record'},{id:10,date:today,branch:'QCA4 – Sheikh Zayed',shift:'Night',source:'Late Slam',issue:'Late orders during peak',severity:'High',root:'Insufficient pick capacity',capa:'Rebalance HC and monitor hourly TPH',owner:'Operations',due:today,progress:50,status:'In Progress',evidence:'',notes:'Demo record'}]};
+let db=load(),lang='ar',page='dashboard',nextId=100;function load(){return {late:[],staff:[],racks:[],expiry:[],actions:[]}}function save(){localStorage.setItem('ds_control_data',JSON.stringify(db))}function t(ar,en){return lang==='ar'?ar:en}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function branchRows(rows){let b=document.getElementById('branchFilter').value,s=document.getElementById('shiftFilter').value,d=document.getElementById('dateFilter').value;return rows.filter(x=>(b==='all'||x.branch===b)&&(s==='all'||x.shift===s)&&(!d||x.date===d))}function lateRate(x){return x.total?x.late/x.total*100:0}function expiryDays(x){return Math.ceil((new Date(x.expiry+'T00:00:00')-new Date(today+'T00:00:00'))/86400000)}function expiryBucket(x){let n=expiryDays(x);return n<0?'Expired':n<=7?'0–7 days':n<=30?'8–30 days':'31–60 days'}function openActions(){return db.actions.filter(x=>x.status!=='Closed')}function overdue(x){return x.status!=='Closed'&&x.due<today}function fmt(n){return Number(n||0).toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:1})}
+function nav(){document.getElementById('nav').innerHTML=Object.entries(modules).map(([k,v])=>`<button class="${page===k?'active':''}" onclick="go('${k}')"><span class="ico">${v.icon}</span>${t(v.ar,v.en)}</button>`).join('')}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';nav();document.getElementById('pageTitle').textContent=t(modules[page].ar,modules[page].en);document.getElementById('pageSub').textContent=page==='dashboard'?t('نظرة موحدة على أداء ومخاطر الدارك ستور','Unified view of dark-store performance and risk'):t('إدارة البيانات والمتابعة اليومية','Manage records and daily follow-up');document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';document.querySelectorAll('[data-i="print"]').forEach(x=>x.textContent=t('طباعة التقرير','Print report'));document.querySelectorAll('[data-i="add"]').forEach(x=>x.textContent=t('إضافة سجل','Add record'));document.getElementById('demoNotice').textContent=t('البيانات محفوظة على الخادم — أدخل بيانات التشغيل الفعلية قبل الاعتماد على المؤشرات.','Illustrative demo records are editable/deletable. Enter actual operating data before relying on KPIs.');document.getElementById('addBtn').onclick=()=>openForm(page);document.getElementById('view').innerHTML=page==='dashboard'?dashboard():moduleView(page);}
+function go(p){page=p;render()}function kpi(label,value,sub,icon,color='') {return `<div class="card"><div class="kpi"><div><div class="label">${label}</div><div class="num" style="color:${color}">${value}</div><div class="sub">${sub}</div></div><div class="bubble">${icon}</div></div></div>`}
+function dashboard(){let l=branchRows(db.late),s=branchRows(db.staff),r=branchRows(db.racks),e=branchRows(db.expiry),a=branchRows(db.actions);let total=l.reduce((n,x)=>n+x.total,0),late=l.reduce((n,x)=>n+x.late,0),req=s.reduce((n,x)=>n+x.required,0),act=s.reduce((n,x)=>n+x.actual,0),critR=r.filter(x=>x.severity==='Critical'&&x.status!=='Closed').length,risks=e.filter(x=>expiryDays(x)<=30).length,opens=a.filter(x=>x.status!=='Closed').length,over=a.filter(overdue).length;let rate=total?late/total*100:0,cov=req?act/req*100:0;let attention=[];if(critR)attention.push([t('مخاطر راكات حرجة','Critical rack safety issues'),critR,'critical']);if(e.some(x=>expiryDays(x)<0))attention.push([t('منتجات منتهية الصلاحية','Expired products'),e.filter(x=>expiryDays(x)<0).length,'critical']);if(over)attention.push([t('إجراءات متأخرة','Overdue corrective actions'),over,'warning']);if(req>act)attention.push([t('عجز القوى العاملة','Manpower shortage'),req-act,'warning']);if(rate>3)attention.push([t('ارتفاع Late Slam','Elevated Late Slam'),rate.toFixed(1)+'%','warning']);if(!attention.length)attention.push([t('لا توجد مخاطر مسجلة','No recorded high-priority risks'),0,'good']);let shift=['Morning','Between','Night'].map(sh=>{let z=l.filter(x=>x.shift===sh),tt=z.reduce((n,x)=>n+x.total,0),ll=z.reduce((n,x)=>n+x.late,0);return {sh,v:tt?ll/tt*100:0}});return `<div class="grid">${kpi('Late Slam',fmt(rate)+'%',`${fmt(late)} / ${fmt(total)} ${t('طلب متأخر','late orders')}`,'◷',rate>3?'var(--red)':'')}${kpi(t('تغطية العمالة','Staffing coverage'),fmt(cov)+'%',`${fmt(act)} / ${fmt(req)} HC`,'♙',cov<90?'var(--amber)':'')}${kpi(t('مشاكل راكات مفتوحة','Open rack issues'),fmt(r.filter(x=>x.status!=='Closed').length),`${critR} ${t('حرجة','critical')}`,'▤',critR?'var(--red)':'')}${kpi(t('مخاطر الصلاحية','Expiry risks'),fmt(risks),t('منتهية أو خلال 30 يومًا','Expired or within 30 days'),'◉',risks?'var(--amber)':'')}${kpi(t('إجراءات مفتوحة','Open actions'),fmt(opens),`${over} ${t('متأخرة','overdue')}`,'✓',over?'var(--red)':'')}</div><div class="section"><div><h2>${t('ملخص الأداء التشغيلي','Operational performance')}</h2><p>${t('مؤشرات حسب الشيفت — تتأثر بالفلاتر أعلى الصفحة','Shift breakdown — affected by filters above')}</p></div><button class="ghost" onclick="go('late')">${t('تفاصيل Late Slam','Late Slam details')} ←</button></div><div class="two"><div class="card"><h3 class="small">${t('Late Slam حسب الشيفت','Late Slam by shift')}</h3><div class="bars">${shift.map(x=>`<div class="barrow"><span>${x.sh}</span><div class="track"><div class="fill" style="width:${Math.min(100,x.v*10)}%"></div></div><b>${fmt(x.v)}%</b></div>`).join('')}</div><p class="small muted">${t('المعادلة: الطلبات المتأخرة ÷ إجمالي الطلبات × 100','Formula: late orders ÷ total orders × 100')}</p></div><div class="card"><h3 class="small">${t('قائمة الأولويات والتنبيهات','Priority & attention')}</h3><div class="risklist">${attention.map(x=>`<div class="risk"><span>${x[0]}</span><b class="pill ${x[2]}">${fmt(x[1])}</b></div>`).join('')}</div></div></div><div class="section"><div><h2>${t('Daily Briefing | الملخص اليومي','Daily briefing')}</h2><p>${t('ملخص تلقائي من السجلات الحالية','Generated from current records')}</p></div><button class="ghost" onclick="go('actions')">${t('متابعة الإجراءات','Review actions')} ←</button></div><div class="card brief">${briefing()}</div><div class="section"><div><h2>${t('أحدث الإجراءات التصحيحية','Latest corrective actions')}</h2></div><button class="ghost" onclick="go('actions')">${t('عرض الكل','View all')} ←</button></div>${table('actions',a.slice().sort((x,y)=>y.id-x.id).slice(0,5))}`}
+function briefing(){let a=openActions(),late=db.late.filter(x=>x.date===today),l=late.reduce((n,x)=>n+x.late,0),tot=late.reduce((n,x)=>n+x.total,0),short=db.staff.reduce((n,x)=>n+Math.max(0,x.required-x.actual),0),exp=db.expiry.filter(x=>expiryDays(x)<=7),r=db.racks.filter(x=>x.severity==='Critical'&&x.status!=='Closed');return `<b>${t('أبرز ما يحتاج إلى متابعة:','Key items requiring attention:')}</b><ul><li>${t('Late Slam اليوم:','Today’s Late Slam:')} ${tot?(l/tot*100).toFixed(1)+'%':t('لا توجد بيانات','No data')} (${l}/${tot}).</li><li>${t('عجز العمالة المسجل:','Recorded manpower shortage:')} ${short} HC.</li><li>${t('مخاطر صلاحية خلال 7 أيام أو منتهية:','Expired or within 7-day expiry risks:')} ${exp.length}.</li><li>${t('مشاكل راكات حرجة مفتوحة:','Open critical rack issues:')} ${r.length}.</li><li>${t('الإجراءات المفتوحة / المتأخرة:','Open / overdue actions:')} ${a.length} / ${a.filter(overdue).length}.</li></ul><span class="muted small">${t('هذا الملخص يعتمد على السجلات المدخلة فقط ولا يمثل اتصالاً مباشراً بأنظمة أمازون أو WMS.','This briefing uses entered records only; it is not connected to Amazon or a WMS.')}</span>`}
+const cols={late:[['date','Date','date'],['branch','Branch'],['shift','Shift'],['total','Total orders','number'],['late','Late orders','number'],['cause','Root cause'],['owner','Owner']],staff:[['date','Date','date'],['branch','Branch'],['shift','Shift'],['required','Required HC','number'],['actual','Actual HC','number'],['vacancies','Vacancies','number'],['pipeline','Pipeline','number'],['joined','Joined','number'],['attrition','Attrition','number'],['owner','Owner']],racks:[['date','Date','date'],['branch','Branch'],['location','Rack / Location'],['type','Issue type'],['severity','Severity'],['owner','Owner'],['due','Due date','date'],['status','Status']],expiry:[['date','Date','date'],['branch','Branch'],['sku','SKU / ASIN'],['product','Product'],['location','Location'],['expiry','Expiry date','date'],['qty','Qty','number'],['owner','Owner'],['status','Control status']],actions:[['date','Opened','date'],['branch','Branch'],['source','Source'],['issue','Issue'],['severity','Severity'],['owner','Owner'],['due','Due date','date'],['progress','Progress %','number'],['status','Status']]};
+function moduleView(k){let rows=branchRows(db[k]);let q=`<div class="section"><div><h2>${t(modules[k].ar,modules[k].en)}</h2><p>${rows.length} ${t('سجل','records')} · ${t('إدارة يدوية','Manual management')}</p></div><div class="actions"><input id="search" placeholder="${t('بحث في السجلات...','Search records...')}" oninput="filterTable()"><button class="ghost" onclick="exportCSV('${k}')">⇩ CSV</button><button class="primary" onclick="openForm('${k}')">＋ ${t('إضافة','Add')}</button></div></div><div id="tableArea">${table(k,rows)}</div>`;if(k==='late')q+=`<p class="small muted">${t('Late Slam % = Late Orders ÷ Total Orders × 100','Late Slam % = Late Orders ÷ Total Orders × 100')}</p>`;if(k==='staff')q+=`<p class="small muted">${t('التغطية = Actual HC ÷ Required HC × 100 | العجز = Required − Actual (بحد أدنى صفر)','Coverage = Actual HC ÷ Required HC × 100 | Shortage = max(Required − Actual, 0)')}</p>`;if(k==='expiry')q+=`<p class="small muted">${t('تصنيف المخاطر يُحسب تلقائياً من تاريخ الصلاحية: منتهي، 0–7، 8–30، 31–60 يوم.','Risk bucket is calculated from expiry date: expired, 0–7, 8–30, 31–60 days.')}</p>`;return q}
+function table(k,rows){let headers=cols[k];return `<div class="tablewrap"><table><thead><tr>${headers.map(c=>`<th>${c[1]}</th>`).join('')}<th>${t('المؤشر','Metric')}</th><th>${t('إجراءات','Actions')}</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr>${headers.map(c=>`<td>${esc(x[c[0]])}</td>`).join('')}<td>${metric(k,x)}</td><td><button class="rowbtn" onclick="openForm('${k}',${x.id})">${t('تعديل','Edit')}</button><button class="rowbtn" onclick="del('${k}',${x.id})">${t('حذف','Delete')}</button></td></tr>`).join(''):`<tr><td colspan="${headers.length+2}" class="empty">${t('لا توجد سجلات مطابقة. أضف أول سجل للبدء.','No matching records. Add the first record to begin.')}</td></tr>`}</tbody></table></div>`}
+function metric(k,x){if(k==='late')return `<b>${fmt(lateRate(x))}%</b>`;if(k==='staff')return `<span class="pill ${x.actual<x.required?'warning':'good'}">${Math.max(0,x.required-x.actual)} ${t('عجز','short')}</span>`;if(k==='racks')return `<span class="pill ${x.severity==='Critical'?'critical':x.severity==='High'?'warning':'neutral'}">${esc(x.severity)}</span>`;if(k==='expiry'){let n=expiryDays(x),b=expiryBucket(x);return `<span class="pill ${n<0?'critical':n<=7?'critical':n<=30?'warning':'good'}">${b}</span>`}return `<span class="pill ${overdue(x)?'critical':x.status==='Closed'?'good':'warning'}">${overdue(x)?t('متأخر','Overdue'):esc(x.status)}</span>`}
+function filterTable(){let q=document.getElementById('search').value.toLowerCase(),rows=branchRows(db[page]).filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));document.getElementById('tableArea').innerHTML=table(page,rows)}
+function fields(k){let common=[['date',t('التاريخ','Date'),'date'],['branch',t('الفرع','Branch'),'select','QCA4 – Sheikh Zayed|QCD5 – October Gardens'],['shift',t('الشيفت','Shift'),'select','Morning|Between|Night']];let extra={late:[['total',t('إجمالي الطلبات','Total orders'),'number'],['late',t('الطلبات المتأخرة','Late orders'),'number'],['cause',t('السبب الجذري','Root cause')],['owner',t('المسؤول','Owner')],['notes',t('ملاحظات','Notes'),'textarea']],staff:[['required','Required HC','number'],['actual','Actual HC','number'],['vacancies','Vacancies','number'],['pipeline','Candidate pipeline','number'],['joined','Joined','number'],['attrition','Attrition','number'],['owner','Owner'],['notes','Notes','textarea']],racks:[['location','Rack / Location'],['type','Issue type','select','Tilted rack|Damaged|Overloaded|Unstable|Other'],['severity','Severity','select','Critical|High|Medium|Low'],['owner','Owner'],['due','Due date','date'],['status','Status','select','Open|In Progress|Closed'],['action','Containment / Action','textarea'],['notes','Notes','textarea']],expiry:[['sku','SKU / ASIN'],['product','Product name'],['location','Location'],['expiry','Expiry date','date'],['qty','Quantity','number'],['owner','Owner'],['status','Control status','select','Quarantine|Review|Released|Disposed'],['action','Required action','textarea'],['notes','Notes','textarea']],actions:[['source','Source module','select','Late Slam|Recruitment|Rack Safety|Expiry|Other'],['issue','Issue description'],['severity','Severity','select','Critical|High|Medium|Low'],['root','Root cause','textarea'],['capa','Corrective / Preventive action','textarea'],['owner','Owner'],['due','Due date','date'],['progress','Progress %','number'],['status','Status','select','Open|In Progress|Closed'],['evidence','Closure evidence / reference'],['notes','Notes','textarea']]};return (k==='late'||k==='staff'?common:common.slice(0,3)).concat(extra[k])}
+function openForm(k,id){let old=id?db[k].find(x=>x.id===id):{},f=fields(k);let html=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><h3>${id?t('تعديل سجل','Edit record'):t('إضافة سجل جديد','Add new record')} · ${t(modules[k].ar,modules[k].en)}</h3><form id="recordForm"><div class="formgrid">${f.map(([key,label,type,opts])=>{let v=old[key]??(key==='date'?today:key==='branch'?'QCA4 – Sheikh Zayed':key==='shift'?'Morning':key==='progress'?0:'');let control=type==='select'?`<select name="${key}">${opts.split('|').map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`:type==='textarea'?`<textarea name="${key}" rows="2">${esc(v)}</textarea>`:`<input name="${key}" type="${type||'text'}" value="${esc(v)}" ${type==='number'?'min="0"':''}>`;return `<label class="field ${type==='textarea'?'full':''}">${label}${control}</label>`}).join('')}</div><div class="dialogfoot"><button type="button" class="ghost" onclick="closeModal()">${t('إلغاء','Cancel')}</button><button class="primary" type="submit">${t('حفظ السجل','Save record')}</button></div></form></div></div>`;document.getElementById('modalRoot').innerHTML=html;document.getElementById('recordForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));f.forEach(([key,,type])=>{if(type==='number')data[key]=Number(data[key]||0)});if(k==='late'&&data.late>data.total){toast(t('الطلبات المتأخرة لا يمكن أن تتجاوز إجمالي الطلبات','Late orders cannot exceed total orders'));return}if(id)Object.assign(old,data);else db[k].push({id:nextId++,...data});save();closeModal();render();toast(t('تم حفظ السجل','Record saved'))}}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}function del(k,id){if(confirm(t('هل أنت متأكد من حذف هذا السجل؟','Delete this record?'))){db[k]=db[k].filter(x=>x.id!==id);save();render();toast(t('تم حذف السجل','Record deleted'))}}function toast(s){let e=document.getElementById('toast');e.textContent=s;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2300)}
+function exportCSV(k){let rows=db[k],headers=Object.keys(rows[0]||{id:'ID'});let csv=[headers.join(','),...rows.map(x=>headers.map(h=>'"'+String(x[h]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=`dark-store-${k}.csv`;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';render()};['branchFilter','shiftFilter','dateFilter'].forEach(id=>document.getElementById(id).addEventListener('change',render));document.getElementById('clearFilters').onclick=()=>{document.getElementById('branchFilter').value='all';document.getElementById('shiftFilter').value='all';document.getElementById('dateFilter').value='';render()};render();
+window.__baseRender=render;window.__baseModuleView=moduleView;window.__baseOpenForm=openForm;window.__baseDel=del;window.__baseFields=fields;
+</script><script>
+// Phase 2: local role profiles, branch directory and audit trail.
+const roleDefs={admin:{ar:'مدير النظام',en:'System Admin',pages:['dashboard','late','staff','racks','expiry','actions','audit','branches'],edit:true,del:true},ops:{ar:'مدير العمليات',en:'Operations Manager',pages:['dashboard','late','staff','racks','expiry','actions','audit','branches'],edit:true,del:true},supervisor:{ar:'مشرف المخزن',en:'Warehouse Supervisor',pages:['dashboard','late','racks','expiry','actions','audit'],edit:true,del:false},tl:{ar:'قائد فريق',en:'Team Leader',pages:['dashboard','late','racks','expiry','actions'],edit:true,del:false},hr:{ar:'الموارد البشرية',en:'HR',pages:['dashboard','staff','audit'],edit:true,del:false},maintenance:{ar:'الصيانة',en:'Maintenance',pages:['dashboard','racks','actions','audit'],edit:true,del:false}};
+let activeRole=localStorage.getItem('ds_active_role')||'admin';
+let auditLog=JSON.parse(localStorage.getItem('ds_audit_log')||'[]');
+let branches=JSON.parse(localStorage.getItem('ds_branches')||'null')||['QCA4 – Sheikh Zayed','QCD5 – October Gardens'];
+modules.audit={ar:'سجل التدقيق',en:'Audit Log',icon:'≡'};modules.branches={ar:'إدارة الفروع',en:'Branch Setup',icon:'⌂'};
+function currentRole(){return roleDefs[activeRole]||roleDefs.admin}
+function audit(action,entity,detail){auditLog.unshift({id:Date.now()+Math.floor(Math.random()*999),at:new Date().toLocaleString(),role:currentRole().en,action,entity,detail});auditLog=auditLog.slice(0,500);localStorage.setItem('ds_audit_log',JSON.stringify(auditLog))}
+function roleAllowed(p){return currentRole().pages.includes(p)}
+function nav(){document.getElementById('nav').innerHTML=Object.entries(modules).filter(([k])=>roleAllowed(k)).map(([k,v])=>`<button class="${page===k?'active':''}" onclick="go('${k}')"><span class="ico">${v.icon}</span>${t(v.ar,v.en)}</button>`).join('')}
+const oldRender=window.__baseRender;
+function render(){if(!roleAllowed(page))page='dashboard';oldRender();let top=document.querySelector('.top .actions');if(!document.getElementById('roleSelect')){let sel=document.createElement('select');sel.id='roleSelect';sel.className='ghost';sel.style.maxWidth='170px';sel.setAttribute('aria-label','Role profile');sel.innerHTML=Object.entries(roleDefs).map(([k,v])=>`<option value="${k}">${t(v.ar,v.en)}</option>`).join('');top.prepend(sel);sel.onchange=()=>{activeRole=sel.value;localStorage.setItem('ds_active_role',activeRole);audit('ROLE SWITCH','Access',currentRole().en);page='dashboard';render()}}document.getElementById('roleSelect').value=activeRole;document.getElementById('addBtn').style.display=(['dashboard','audit','branches'].includes(page)||!currentRole().edit)?'none':'';document.getElementById('addBtn').onclick=()=>{if(['audit','branches'].includes(page))return;openForm(page)};let note=document.getElementById('demoNotice');note.textContent=t('بيانات توضيحية قابلة للتعديل. صلاحيات الأدوار هنا محاكاة محلية وليست نظام مصادقة آمن متعدد المستخدمين.','Editable demo data. Role permissions are local UI profiles, not secure multi-user authentication.');}
+function go(p){if(!roleAllowed(p)){toast(t('ليس لديك صلاحية لفتح هذه الصفحة','Your role cannot access this page'));return}page=p;render()}
+function moduleView(k){if(!roleAllowed(k))return `<div class="card">${t('لا توجد صلاحية للوصول','Access denied')}</div>`;if(k==='audit')return auditView();if(k==='branches')return branchesView();let html=oldModuleView(k);return html}
+const oldModuleView=window.__baseModuleView;
+function auditView(){return `<div class="section"><div><h2>${t('سجل التدقيق','Audit Log')}</h2><p>${auditLog.length} ${t('حدث محفوظ محلياً','locally stored events')}</p></div><button class="ghost" onclick="exportAudit()">⇩ CSV</button></div><div class="tablewrap"><table><thead><tr><th>${t('التوقيت','Timestamp')}</th><th>${t('الدور','Role')}</th><th>${t('العملية','Action')}</th><th>${t('القسم','Entity')}</th><th>${t('التفاصيل','Details')}</th></tr></thead><tbody>${auditLog.length?auditLog.map(x=>`<tr><td>${esc(x.at)}</td><td>${esc(x.role)}</td><td>${esc(x.action)}</td><td>${esc(x.entity)}</td><td>${esc(x.detail)}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${t('لا توجد أحداث بعد','No events yet')}</td></tr>`}</tbody></table></div><p class="small muted">${t('يتم تسجيل الإضافة والتعديل والحذف وتغيير الدور في هذا المتصفح.','Create, update, delete and role-switch events are logged in this browser.')}</p>`}
+function branchesView(){return `<div class="section"><div><h2>${t('إدارة الفروع','Branch Directory')}</h2><p>${t('إضافة فروع لتظهر في الفلاتر ونماذج الإدخال','Add branches for filters and entry forms')}</p></div></div><div class="card"><form id="branchForm" class="actions"><input id="branchName" required placeholder="Branch name / اسم الفرع"><button class="primary">＋ ${t('إضافة فرع','Add branch')}</button></form><div class="risklist" style="margin-top:15px">${branches.map((b,i)=>`<div class="risk"><span>${esc(b)}</span><button class="rowbtn" onclick="removeBranch(${i})">${t('حذف','Remove')}</button></div>`).join('')}</div></div>`}
+function removeBranch(i){if(!currentRole().del){toast(t('لا تملك صلاحية الحذف','Delete permission required'));return}let b=branches[i];if(confirm(t('حذف الفرع من القائمة؟ السجلات القديمة لن تُحذف.','Remove branch from the list? Existing records remain.'))){branches.splice(i,1);localStorage.setItem('ds_branches',JSON.stringify(branches));audit('DELETE BRANCH','Branches',b);refreshBranchOptions();render()}}
+function refreshBranchOptions(){let f=document.getElementById('branchFilter');let v=f.value;f.innerHTML=`<option value="all">${t('كل الفروع','All branches')}</option>`+branches.map(b=>`<option>${esc(b)}</option>`).join('');f.value=branches.includes(v)?v:'all'}
+function exportAudit(){let csv=['Timestamp,Role,Action,Entity,Details',...auditLog.map(x=>[x.at,x.role,x.action,x.entity,x.detail].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))].join('\n');downloadCSV(csv,'dark-store-audit-log.csv')}
+function downloadCSV(csv,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+const originalOpenForm=window.__baseOpenForm;
+openForm=function(k,id){if(!currentRole().edit){toast(t('لا تملك صلاحية التعديل','Edit permission required'));return}if(!['late','staff','racks','expiry','actions'].includes(k))return;originalOpenForm(k,id);let form=document.getElementById('recordForm');if(form){let prior=form.onsubmit;form.onsubmit=function(e){let before=id?JSON.stringify(db[k].find(x=>x.id===id)):null;prior.call(this,e);let after=id?JSON.stringify(db[k].find(x=>x.id===id)):null;if(id){if(before!==after)audit('UPDATE',k,`Record #${id}`)}else if(db[k].length){let rec=db[k][db[k].length-1];audit('CREATE',k,`Record #${rec.id}`)}localStorage.setItem('ds_audit_log',JSON.stringify(auditLog))}}};
+const originalDel=window.__baseDel;
+del=function(k,id){if(!currentRole().del){toast(t('لا تملك صلاحية الحذف','Delete permission required'));return}let exists=db[k].some(x=>x.id===id);originalDel(k,id);if(exists&&!db[k].some(x=>x.id===id))audit('DELETE',k,`Record #${id}`)};
+const originalFields=window.__baseFields;
+fields=function(k){let f=originalFields(k);if(f.some(x=>x[0]==='branch')){let x=f.find(x=>x[0]==='branch');x[3]=branches.join('|')}return f};
+document.addEventListener('submit',e=>{if(e.target.id==='branchForm'){e.preventDefault();let name=document.getElementById('branchName').value.trim();if(!name)return;if(branches.some(x=>x.toLowerCase()===name.toLowerCase())){toast(t('الفرع موجود بالفعل','Branch already exists'));return}branches.push(name);localStorage.setItem('ds_branches',JSON.stringify(branches));audit('CREATE BRANCH','Branches',name);render();refreshBranchOptions();toast(t('تمت إضافة الفرع','Branch added'))}});
+// Keep branch filter and form choices aligned with the branch directory.
+refreshBranchOptions();
+</script>
+<script>
+/* ==========================================================================
+   Phase 3 — server persistence (Postgres), login session, and the weekly
+   STORE KPI scorecard. Replaces the localStorage demo layer.
+   ========================================================================== */
+
+let kpiWeeks = [];
+let kpiSel = null;
+let branchIds = {};
+let currentUserEmail = '';
+let auditLogServer = [];
+
+async function apiGet(url) {
+  const r = await fetch(url, { credentials: 'same-origin' });
+  if (r.status === 401) { location.href = '/login'; throw new Error('unauthorized'); }
+  if (!r.ok) throw new Error('request failed (' + r.status + ')');
+  return r.json();
+}
+async function apiSend(method, url, body) {
+  const r = await fetch(url, {
+    method,
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (r.status === 401) { location.href = '/login'; throw new Error('unauthorized'); }
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.error || 'request failed (' + r.status + ')');
+  }
+  return r.json().catch(() => ({}));
+}
+
+/* ---- STORE KPI spec: objective / target / baseline / weight at target /
+   weight at baseline, exactly as the sheet states them. ------------------ */
+const KPI_SPECS = [
+  { key: 'late', ar: 'Late Slams %', en: 'Late Slams %', unit: '%', target: 0.005, baseline: 0.015, wTarget: 10, wBase: 5, dir: 'lower', source: 'RAW_QS_Late_Slams_Go — late orders ÷ outbound orders' },
+  { key: 'ibTph', ar: 'TBH لكل إنباند', en: 'TBH per Inbound', unit: 'uph', target: 140, baseline: 126, wTarget: 7.5, wBase: 5, dir: 'higher', source: 'RAW_QS_Inbound_Stow — inbound units ÷ hours' },
+  { key: 'pickTph', ar: 'Throughput لكل ساعة بيك', en: 'Throughput per picking hour', unit: 'uph', target: 170, baseline: 144, wTarget: 7.5, wBase: 2.5, dir: 'higher', source: 'RAW_TPH — outbound units ÷ hours' },
+  { key: 'skips', ar: 'Skips DPMO', en: 'Skips DPMO', unit: 'dpmo', target: 300, baseline: 500, wTarget: 5, wBase: 2.5, dir: 'lower', source: 'RAW_QS_Skips_Shorts — skips ÷ orders × 1M' },
+  { key: 'shorts', ar: 'Shorts DPMO', en: 'Shorts DPMO', unit: 'dpmo', target: 300, baseline: 500, wTarget: 5, wBase: 2.5, dir: 'lower', source: 'RAW_QS_Skips_Shorts — shorts ÷ orders × 1M' },
+  { key: 'irdr', ar: 'IRDR', en: 'IRDR', unit: 'dpmo', target: 4500, baseline: 15000, wTarget: 10, wBase: 8, dir: 'lower', source: 'RAW_QS_IRDR_DPMO' },
+  { key: 'utr', ar: 'UTR Concessions %', en: 'UTR Concessions %', unit: '%', target: 0.005, baseline: 0.0065, wTarget: 10, wBase: 8, dir: 'lower', source: 'Concessions workbook / QCA4 — 2-week reporting lag' },
+];
+const KPI_MAX = KPI_SPECS.reduce((s, k) => s + k.wTarget, 0);
+const KPI_FLOOR = KPI_SPECS.reduce((s, k) => s + k.wBase, 0);
+
+function kpiScore(spec, actual) {
+  if (actual === null || actual === undefined || actual === '' || !isFinite(Number(actual))) {
+    return { points: null, ratio: null, status: 'unmeasured' };
+  }
+  const a = Number(actual);
+  const span = spec.dir === 'lower' ? spec.baseline - spec.target : spec.target - spec.baseline;
+  const progress = spec.dir === 'lower' ? (spec.baseline - a) / span : (a - spec.baseline) / span;
+  const ratio = Math.max(0, Math.min(1, progress));
+  const points = Math.round((spec.wBase + ratio * (spec.wTarget - spec.wBase)) * 10) / 10;
+  let status = 'between';
+  if (ratio >= 1) status = 'target';
+  else if (ratio <= 0) status = 'below';
+  return { points, ratio, status };
+}
+
+function scoreWeekClient(payload) {
+  const rows = KPI_SPECS.map((spec) => {
+    const actual = payload ? payload[spec.key] : null;
+    const s = kpiScore(spec, actual);
+    return Object.assign({ spec, actual: actual === undefined ? null : actual }, s);
+  });
+  const earned = Math.round(rows.reduce((s, r) => s + (r.points || 0), 0) * 10) / 10;
+  const available = Math.round(rows.filter((r) => r.points !== null).reduce((s, r) => s + r.spec.wTarget, 0) * 10) / 10;
+  return { rows, earned, available, lost: Math.round((available - earned) * 10) / 10 };
+}
+
+function fmtKpi(spec, v, forTarget) {
+  if (v === null || v === undefined || v === '' || !isFinite(Number(v))) return '—';
+  const n = Number(v);
+  if (spec.unit === '%') return (n * 100).toFixed(2) + '%';
+  if (spec.unit === 'dpmo') return fmt(Math.round(n));
+  return fmt(forTarget ? n : Math.round(n * 10) / 10);
+}
+
+/* ---- data layer ------------------------------------------------------- */
+async function reloadAll() {
+  const data = await apiGet('/api/data');
+  db = {
+    late: data.late || [],
+    staff: data.staff || [],
+    racks: data.racks || [],
+    expiry: data.expiry || [],
+    actions: data.actions || [],
+  };
+  branches = (data.branches || []).map((b) => b.name);
+  branchIds = {};
+  (data.branches || []).forEach((b) => { branchIds[b.name] = b.id; });
+  auditLog = (data.audit || []).slice().reverse();
+  kpiWeeks = (data.kpiWeeks || []).slice().sort((a, b) => (a.week_start < b.week_start ? -1 : 1));
+  currentUserEmail = (data.user || {}).email || '';
+  if (!kpiSel || !kpiWeeks.some((w) => w.week_start === kpiSel)) {
+    kpiSel = kpiWeeks.length ? kpiWeeks[kpiWeeks.length - 1].week_start : null;
+  }
+}
+
+/* ---- records: create / update / delete against the server ------------- */
+function openForm(k, id) {
+  if (!currentRole().edit) { toast(t('لا تملك صلاحية التعديل', 'Edit permission required')); return; }
+  if (!['late', 'staff', 'racks', 'expiry', 'actions'].includes(k)) return;
+  const old = id ? (db[k] || []).find((x) => x.id === id) : {};
+  const f = fields(k);
+  const html = '<div class="modal" onclick="if(event.target===this)closeModal()"><div class="dialog">'
+    + '<h3>' + (id ? t('تعديل سجل', 'Edit record') : t('إضافة سجل جديد', 'Add new record')) + ' · ' + t(modules[k].ar, modules[k].en) + '</h3>'
+    + '<form id="recordForm"><div class="formgrid">'
+    + f.map(([key, label, type, opts]) => {
+      const v = old[key] !== undefined && old[key] !== null ? old[key]
+        : (key === 'date' ? today : key === 'branch' ? (branches[0] || '') : key === 'shift' ? 'Morning' : key === 'progress' ? 0 : '');
+      const control = type === 'select'
+        ? '<select name="' + key + '">' + String(opts).split('|').map((o) => '<option ' + (String(v) === o ? 'selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
+        : type === 'textarea'
+          ? '<textarea name="' + key + '" rows="2">' + esc(v) + '</textarea>'
+          : '<input name="' + key + '" type="' + (type || 'text') + '" value="' + esc(v) + '" ' + (type === 'number' ? 'min="0"' : '') + '>';
+      return '<label class="field ' + (type === 'textarea' ? 'full' : '') + '">' + esc(label) + control + '</label>';
+    }).join('')
+    + '</div><div class="dialogfoot">'
+    + '<button type="button" class="ghost" onclick="closeModal()">' + t('إلغاء', 'Cancel') + '</button>'
+    + '<button class="primary" type="submit">' + t('حفظ السجل', 'Save record') + '</button>'
+    + '</div></form></div></div>';
+  document.getElementById('modalRoot').innerHTML = html;
+  document.getElementById('recordForm').onsubmit = async function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    f.forEach(([key, , type]) => { if (type === 'number') data[key] = Number(data[key] || 0); });
+    if (k === 'late' && Number(data.late) > Number(data.total)) {
+      toast(t('الطلبات المتأخرة لا يمكن أن تتجاوز إجمالي الطلبات', 'Late orders cannot exceed total orders'));
+      return;
+    }
+    try {
+      if (id) await apiSend('PUT', '/api/records', { kind: k, id: id, data: data });
+      else await apiSend('POST', '/api/records', { kind: k, data: data });
+      closeModal();
+      await reloadAll();
+      render();
+      toast(t('تم حفظ السجل', 'Record saved'));
+    } catch (err) {
+      toast(t('تعذر الحفظ', 'Save failed') + ': ' + err.message);
+    }
+  };
+}
+
+async function del(k, id) {
+  if (!currentRole().del) { toast(t('لا تملك صلاحية الحذف', 'Delete permission required')); return; }
+  if (!confirm(t('هل أنت متأكد من حذف هذا السجل؟', 'Delete this record?'))) return;
+  try {
+    await apiSend('DELETE', '/api/records?kind=' + encodeURIComponent(k) + '&id=' + encodeURIComponent(id));
+    await reloadAll();
+    render();
+    toast(t('تم حذف السجل', 'Record deleted'));
+  } catch (err) {
+    toast(t('تعذر الحذف', 'Delete failed') + ': ' + err.message);
+  }
+}
+
+/* ---- branches against the server -------------------------------------- */
+function branchesView() {
+  return '<div class="section"><div><h2>' + t('إدارة الفروع', 'Branch Directory') + '</h2><p>'
+    + t('إضافة فروع لتظهر في الفلاتر ونماذج الإدخال', 'Add branches for filters and entry forms')
+    + '</p></div></div><div class="card"><form id="branchForm2" class="actions"><input id="branchName2" required placeholder="Branch name / اسم الفرع">'
+    + '<button class="primary">＋ ' + t('إضافة فرع', 'Add branch') + '</button></form>'
+    + '<div class="risklist" style="margin-top:15px">'
+    + branches.map((b) => '<div class="risk"><span>' + esc(b) + '</span><button class="rowbtn" onclick="removeBranch2(\'' + esc(b).replace(/'/g, '&#39;') + '\')">' + t('حذف', 'Remove') + '</button></div>').join('')
+    + '</div></div>';
+}
+
+async function removeBranch2(name) {
+  if (!currentRole().del) { toast(t('لا تملك صلاحية الحذف', 'Delete permission required')); return; }
+  if (!confirm(t('حذف الفرع من القائمة؟ السجلات القديمة لن تُحذف.', 'Remove branch from the list? Existing records remain.'))) return;
+  try {
+    if (branchIds[name]) await apiSend('DELETE', '/api/records?kind=branches&id=' + branchIds[name]);
+    await reloadAll();
+    refreshBranchOptions();
+    render();
+    toast(t('تم حذف الفرع', 'Branch removed'));
+  } catch (err) { toast(err.message); }
+}
+
+document.addEventListener('submit', async function (e) {
+  if (e.target.id !== 'branchForm2') return;
+  e.preventDefault();
+  const name = document.getElementById('branchName2').value.trim();
+  if (!name) return;
+  if (branches.some((x) => x.toLowerCase() === name.toLowerCase())) { toast(t('الفرع موجود بالفعل', 'Branch already exists')); return; }
+  try {
+    await apiSend('POST', '/api/records', { kind: 'branches', data: { name: name } });
+    await reloadAll();
+    refreshBranchOptions();
+    render();
+    toast(t('تمت إضافة الفرع', 'Branch added'));
+  } catch (err) { toast(err.message); }
+});
+
+/* ---- scorecard -------------------------------------------------------- */
+function weekLabel(w) {
+  if (!w) return '';
+  const start = new Date(w.week_start + 'T00:00:00');
+  const end = new Date(start.getTime() + 6 * 86400000);
+  const opt = { day: 'numeric', month: 'short' };
+  const range = start.toLocaleDateString('en-GB', opt) + ' – ' + end.toLocaleDateString('en-GB', opt);
+  return (w.week_no ? 'W' + w.week_no + ' · ' : '') + range;
+}
+
+function scorecardView() {
+  if (!kpiWeeks.length) {
+    return '<div class="card"><h3 class="small">' + t('لا توجد أسابيع مسجلة بعد', 'No weeks recorded yet') + '</h3>'
+      + '<p class="small muted">' + t('أضف أرقام أول أسبوع لبدء التقييم.', 'Add the first week of actuals to start scoring.') + '</p>'
+      + '<button class="primary" onclick="openKpiForm()">＋ ' + t('إضافة أسبوع', 'Add a week') + '</button></div>';
+  }
+  const w = kpiWeeks.find((x) => x.week_start === kpiSel) || kpiWeeks[kpiWeeks.length - 1];
+  const prev = kpiWeeks[kpiWeeks.indexOf(w) - 1];
+  const sc = scoreWeekClient(w);
+  const prevSc = prev ? scoreWeekClient(prev) : null;
+  const delta = prevSc ? Math.round((sc.earned - prevSc.earned) * 10) / 10 : null;
+  const tone = (st) => st === 'target' ? 'good' : st === 'below' ? 'critical' : st === 'unmeasured' ? 'neutral' : 'warning';
+  const statusText = (st) => st === 'target' ? t('على الهدف', 'At target') : st === 'below' ? t('تحت البيسلاين', 'Below baseline') : st === 'unmeasured' ? t('غير مقاس', 'Not measured') : t('بين البيسلاين والهدف', 'Between baseline and target');
+
+  const rows = sc.rows.map((r) => {
+    const gap = (r.actual === null || !isFinite(Number(r.actual)))
+      ? '—'
+      : fmtKpi(r.spec, Number(r.actual) - r.spec.target);
+    const barPct = r.ratio === null ? 0 : Math.round(r.ratio * 100);
+    return '<tr>'
+      + '<td><b>' + esc(t(r.spec.ar, r.spec.en)) + '</b><div style="font-size:10px;color:var(--muted)">' + esc(r.spec.source) + '</div></td>'
+      + '<td class="num"><b>' + fmtKpi(r.spec, r.actual) + '</b></td>'
+      + '<td class="num">' + fmtKpi(r.spec, r.spec.target, true) + '</td>'
+      + '<td class="num">' + fmtKpi(r.spec, r.spec.baseline, true) + '</td>'
+      + '<td class="num">' + fmt(r.spec.wTarget) + ' / ' + fmt(r.spec.wBase) + '</td>'
+      + '<td class="num"><span class="pill ' + tone(r.status) + '">' + (r.points === null ? '—' : fmt(r.points)) + ' / ' + fmt(r.spec.wTarget) + '</span></td>'
+      + '<td style="min-width:130px"><div class="track"><div class="fill" style="width:' + barPct + '%;background:' + (r.status === 'target' ? 'var(--green)' : r.status === 'below' ? 'var(--red)' : 'var(--orange)') + '"></div></div></td>'
+      + '<td class="num">' + gap + '</td>'
+      + '</tr>';
+  }).join('');
+
+  const history = kpiWeeks.slice().reverse().map((h) => {
+    const s = scoreWeekClient(h);
+    return '<tr><td>' + esc(weekLabel(h)) + '</td><td class="num"><b>' + fmt(s.earned) + '</b> / ' + fmt(KPI_MAX) + '</td>'
+      + '<td class="num">' + fmt(s.lost) + '</td>'
+      + '<td><span class="pill ' + (s.earned >= 44 ? 'good' : s.earned >= KPI_FLOOR ? 'warning' : 'critical') + '">'
+      + (s.earned >= 44 ? t('قوي', 'Strong') : s.earned >= KPI_FLOOR ? t('فوق البيسلاين', 'Above baseline') : t('تحت البيسلاين', 'Below baseline')) + '</span></td></tr>';
+  }).join('');
+
+  const options = kpiWeeks.slice().reverse().map((h) =>
+    '<option value="' + h.week_start + '" ' + (h.week_start === w.week_start ? 'selected' : '') + '>' + esc(weekLabel(h)) + '</option>').join('');
+
+  return '<div class="section"><div><h2>' + t('بطاقة الأداء الأسبوعية', 'Weekly KPI scorecard') + '</h2>'
+    + '<p>' + t('سبعة مؤشرات، كل مؤشر له هدف وبيسلاين ووزن — النتيجة من 55', 'Seven KPIs, each with a target, a baseline and a weight — scored out of 55') + '</p></div>'
+    + '<div class="actions"><select onchange="kpiSel=this.value;render()">' + options + '</select>'
+    + '<button class="ghost" onclick="exportKpiCSV()">⇩ CSV</button>'
+    + '<button class="primary" onclick="openKpiForm()">＋ ' + t('إدخال / تعديل الأسبوع', 'Enter / edit week') + '</button></div></div>'
+
+    + '<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
+    + '<div class="card"><div class="kpi"><div><div class="label">' + t('النتيجة', 'Score') + '</div>'
+    + '<div class="num" style="color:' + (sc.earned >= 44 ? 'var(--green)' : sc.earned >= KPI_FLOOR ? 'var(--amber)' : 'var(--red)') + '">' + fmt(sc.earned) + '<span style="font-size:15px;color:var(--muted)"> / ' + fmt(KPI_MAX) + '</span></div>'
+    + '<div class="sub">' + esc(weekLabel(w)) + '</div></div><div class="bubble">◉</div></div></div>'
+    + '<div class="card"><div class="kpi"><div><div class="label">' + t('أرضية البيسلاين', 'Baseline floor') + '</div><div class="num">' + fmt(KPI_FLOOR) + '</div>'
+    + '<div class="sub">' + t('كل المؤشرات عند البيسلاين', 'All seven at baseline') + '</div></div><div class="bubble">▤</div></div></div>'
+    + '<div class="card"><div class="kpi"><div><div class="label">' + t('نقاط مفقودة', 'Points lost') + '</div><div class="num" style="color:' + (sc.lost > 0 ? 'var(--red)' : 'var(--green)') + '">' + fmt(sc.lost) + '</div>'
+    + '<div class="sub">' + t('عن سقف 55', 'against the 55 ceiling') + '</div></div><div class="bubble">▼</div></div></div>'
+    + '<div class="card"><div class="kpi"><div><div class="label">' + t('مقارنة بالأسبوع السابق', 'Week over week') + '</div>'
+    + '<div class="num" style="color:' + (delta === null ? 'var(--muted)' : delta >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (delta === null ? '—' : (delta >= 0 ? '+' : '') + fmt(delta)) + '</div>'
+    + '<div class="sub">' + (prev ? esc(weekLabel(prev)) : t('لا يوجد أسبوع سابق', 'No earlier week')) + '</div></div><div class="bubble">◷</div></div></div>'
+    + '</div>'
+
+    + '<div class="section"><div><h2>' + t('المؤشرات مقابل الهدف والبيسلاين', 'KPIs against target and baseline') + '</h2>'
+    + '<p>' + t('الوزن: عند الهدف / عند البيسلاين', 'Weight shown as at target / at baseline') + '</p></div></div>'
+    + '<div class="tablewrap"><table><thead><tr>'
+    + '<th>' + t('المؤشر', 'KPI') + '</th><th class="num">' + t('الفعلي', 'Actual') + '</th><th class="num">' + t('الهدف', 'Target') + '</th>'
+    + '<th class="num">' + t('البيسلاين', 'Baseline') + '</th><th class="num">' + t('الوزن', 'Weight') + '</th>'
+    + '<th class="num">' + t('النقاط', 'Points') + '</th><th>' + t('التقدم', 'Progress') + '</th><th class="num">' + t('الفارق عن الهدف', 'Gap to target') + '</th>'
+    + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+
+    + '<div class="section"><div><h2>' + t('سجل الأسابيع', 'Week history') + '</h2><p>' + t('النتيجة الكلية لكل أسبوع مسجل', 'Total score for each recorded week') + '</p></div></div>'
+    + '<div class="tablewrap"><table><thead><tr><th>' + t('الأسبوع', 'Week') + '</th><th class="num">' + t('النتيجة', 'Score') + '</th><th class="num">' + t('المفقود', 'Lost') + '</th><th>' + t('الحالة', 'Status') + '</th></tr></thead><tbody>' + history + '</tbody></table></div>'
+
+    + '<p class="small muted" style="margin-top:12px">'
+    + t('الهدف والبيسلاين والوزن مأخوذة من ورقة STORE KPIs. النتيجة = وزن البيسلاين + (الفرق بين الوزنين × نسبة التقدم بين البيسلاين والهدف)، بحد أدنى صفر وحد أقصى وزن الهدف. مجموع أوزان الأهداف 55 وأوزان البيسلاين 33.',
+        'Target, baseline and weight come from the STORE KPIs sheet. Points = baseline weight + (weight difference × progress between baseline and target), floored at 0 and capped at the target weight. Target weights total 55, baseline weights total 33.')
+    + '</p>'
+    + '<p class="small muted">'
+    + t('UTR يُقرأ من ملف الكونسيشنز بتأخير أسبوعين، فأسبوع UTR يعكس فترة أقدم من باقي المؤشرات. وTBH لكل إنباند وThroughput لكل ساعة بيك يستخدمان أهداف الورقة (140/126 و170/144) وليس أهداف الإيميل الأسبوعي (80 و140).',
+        'UTR is read from the concessions workbook with a two-week lag, so its week reflects an older period than the other six. TBH per Inbound and Throughput per picking hour use the sheet targets (140/126 and 170/144), not the weekly email figures (80 and 140).')
+    + '</p>';
+}
+
+function openKpiForm() {
+  const w = kpiWeeks.find((x) => x.week_start === kpiSel) || { week_start: today, week_no: '', };
+  const field = (s) => {
+    const v = w[s.key] === null || w[s.key] === undefined ? '' : w[s.key];
+    return '<label class="field">' + esc(t(s.ar, s.en)) + ' <span style="color:var(--muted)">(' + s.unit + ')</span>'
+      + '<input name="' + s.key + '" type="number" step="any" value="' + esc(v) + '"></label>';
+  };
+  const html = '<div class="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><h3>'
+    + t('إدخال أرقام الأسبوع', 'Weekly KPI actuals') + '</h3>'
+    + '<form id="kpiForm"><div class="formgrid">'
+    + '<label class="field">' + t('أول يوم في الأسبوع (الأحد)', 'Week start (Sunday)') + '<input name="week_start" type="date" value="' + esc(w.week_start || today) + '" required></label>'
+    + '<label class="field">' + t('رقم الأسبوع', 'Week number') + '<input name="week_no" type="number" value="' + esc(w.week_no || '') + '"></label>'
+    + KPI_SPECS.map(field).join('')
+    + '<label class="field full">' + t('ملاحظات', 'Notes') + '<textarea name="notes" rows="2">' + esc(w.notes || '') + '</textarea></label>'
+    + '</div><p class="small muted">' + t('اترك المؤشر فارغاً إذا لم يكن مقاساً — سيظهر غير مقاس بدل صفر.', 'Leave a KPI empty if it was not measured — it shows as not measured instead of zero.') + '</p>'
+    + '<div class="dialogfoot"><button type="button" class="ghost" onclick="closeModal()">' + t('إلغاء', 'Cancel') + '</button>'
+    + '<button class="primary" type="submit">' + t('حفظ الأسبوع', 'Save week') + '</button></div></form></div></div>';
+  document.getElementById('modalRoot').innerHTML = html;
+  document.getElementById('kpiForm').onsubmit = async function (e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {};
+    KPI_SPECS.forEach((s) => { const v = fd.get(s.key); payload[s.key] = v === '' ? null : Number(v); });
+    payload.notes = fd.get('notes') || '';
+    try {
+      await apiSend('POST', '/api/kpi', { week_start: fd.get('week_start'), week_no: Number(fd.get('week_no')) || null, payload: payload });
+      closeModal();
+      await reloadAll();
+      kpiSel = fd.get('week_start');
+      render();
+      toast(t('تم حفظ الأسبوع', 'Week saved'));
+    } catch (err) { toast(t('تعذر الحفظ', 'Save failed') + ': ' + err.message); }
+  };
+}
+
+function exportKpiCSV() {
+  const head = ['week', 'week_start', 'score', 'of', 'points_lost'].concat(KPI_SPECS.map((s) => s.key + '_actual')).concat(KPI_SPECS.map((s) => s.key + '_points'));
+  const lines = [head.join(',')];
+  kpiWeeks.forEach((w) => {
+    const s = scoreWeekClient(w);
+    const row = [w.week_no || '', w.week_start, s.earned, KPI_MAX, s.lost]
+      .concat(s.rows.map((r) => (r.actual === null ? '' : r.actual)))
+      .concat(s.rows.map((r) => (r.points === null ? '' : r.points)));
+    lines.push(row.map((v) => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"').join(','));
+  });
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'qca4-kpi-scorecard.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---- module wiring ---------------------------------------------------- */
+(function wireModules() {
+  const defs = {
+    dashboard: { ar: 'لوحة التحكم', en: 'Overview', icon: '▦' },
+    scorecard: { ar: 'بطاقة الأداء', en: 'KPI Scorecard', icon: '◉' },
+    late: { ar: 'Late Slam', en: 'Late Slam', icon: '◷' },
+    staff: { ar: 'التوظيف والقوى العاملة', en: 'Recruitment & Manpower', icon: '♙' },
+    racks: { ar: 'سلامة الراكات', en: 'Rack Safety', icon: '▤' },
+    expiry: { ar: 'مخاطر الصلاحية', en: 'Expiry Control', icon: '⌛' },
+    actions: { ar: 'الإجراءات التصحيحية', en: 'Corrective Actions', icon: '✓' },
+    audit: { ar: 'سجل التدقيق', en: 'Audit Log', icon: '≡' },
+    branches: { ar: 'إدارة الفروع', en: 'Branch Setup', icon: '⌂' },
+  };
+  Object.keys(modules).forEach((k) => { delete modules[k]; });
+  Object.assign(modules, defs);
+  Object.keys(roleDefs).forEach((r) => {
+    if (!roleDefs[r].pages.includes('scorecard')) roleDefs[r].pages.splice(1, 0, 'scorecard');
+  });
+
+  const baseModuleView = moduleView;
+  moduleView = function (k) {
+    if (k === 'scorecard') return scorecardView();
+    return baseModuleView(k);
+  };
+  const baseRender = render;
+  render = function () {
+    baseRender();
+    const notice = document.getElementById('demoNotice');
+    if (notice) {
+      notice.textContent = t(
+        'البيانات محفوظة في قاعدة بيانات على الخادم. الصلاحيات هنا واجهة فقط؛ الوصول محمي بتسجيل الدخول.',
+        'Records are stored in the server database. Role profiles here are UI only; access is protected by the login.'
+      );
+    }
+    const actions = document.querySelector('.top .actions');
+    if (actions && !document.getElementById('logoutBtn')) {
+      const b = document.createElement('button');
+      b.id = 'logoutBtn';
+      b.className = 'ghost';
+      b.textContent = t('خروج', 'Sign out');
+      b.onclick = async function () {
+        await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+        location.href = '/login';
+      };
+      actions.appendChild(b);
+    }
+    const who = document.getElementById('whoami');
+    if (who) who.textContent = currentUserEmail;
+  };
+})();
+
+/* ---- boot ------------------------------------------------------------- */
+(async function boot() {
+  try {
+    await reloadAll();
+    refreshBranchOptions();
+    render();
+  } catch (err) {
+    const v = document.getElementById('view');
+    if (v) v.innerHTML = '<div class="card"><h3 class="small">' + esc(t('تعذر تحميل البيانات', 'Could not load data')) + '</h3><p class="small muted">' + esc(err.message) + '</p>'
+      + '<button class="primary" onclick="location.reload()">' + esc(t('إعادة المحاولة', 'Retry')) + '</button></div>';
+  }
+})();
+
+</script>
+</body></html>
