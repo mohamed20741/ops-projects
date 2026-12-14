@@ -385,7 +385,7 @@ function scorecardView() {
         const line = function(ar, en, val){
           return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0">'
             + '<span style="font-size:11px;color:var(--muted)">' + esc(t(ar, en)) + '</span>'
-            + '<span style="font-size:13px;font-weight:700">' + val + '</span></div>';
+            + '<span dir="ltr" style="font-size:13px;font-weight:700">' + val + '</span></div>';
         };
         return '<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;overflow:hidden">'
           + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">'
@@ -409,7 +409,7 @@ function scorecardView() {
         const txt = ratio >= 0.8 ? t('قوي', 'Strong') : ratio >= floorRatio ? t('فوق البيسلاين', 'Above baseline') : t('تحت البيسلاين', 'Below baseline');
         return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff">'
           + '<span style="font-size:12px">' + esc(weekLabel(h)) + '</span>'
-          + '<span style="font-size:12.5px"><b>' + fmt(hs.earned) + '</b> / ' + fmt(KPI_MAX) + '</span>'
+          + '<span dir="ltr" style="font-size:12.5px"><b>' + fmt(hs.earned) + '</b> / ' + fmt(KPI_MAX) + '</span>'
           + '<span class="pill ' + cls + '">' + txt + '</span></div>';
       }).join('') + '</div>'
 
