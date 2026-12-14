@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 
-const PUBLIC = ['/login', '/api/login'];
+const PUBLIC = ['/login', '/api/login', '/set-password', '/api/set-password'];
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
@@ -26,4 +26,4 @@ export async function middleware(req) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ['/', '/app.html', '/api/:path*'] };
+export const config = { matcher: ['/', '/app.html', '/api/:path*', '/set-password'] };
