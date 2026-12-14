@@ -282,21 +282,20 @@ function scorecardView() {
         const gapV = (r.actual === null || !isFinite(Number(r.actual))) ? '—' : fmtKpi(r.spec, Number(r.actual) - r.spec.target);
         const barPct2 = r.ratio === null ? 0 : Math.round(r.ratio * 100);
         const barCol = st === 'target' ? 'var(--green)' : st === 'below' ? 'var(--red)' : 'var(--orange)';
-        const cellm = function(ar, en, val, strong){
-          return '<div><div style="font-size:10px;color:var(--muted)">' + esc(t(ar, en)) + '</div>'
-            + '<div style="font-size:12.5px;' + (strong ? 'font-weight:800' : 'font-weight:600') + '">' + val + '</div></div>';
+        const line = function(ar, en, val){
+          return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0">'
+            + '<span style="font-size:11px;color:var(--muted)">' + esc(t(ar, en)) + '</span>'
+            + '<span style="font-size:13px;font-weight:700">' + val + '</span></div>';
         };
-        return '<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff">'
-          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+        return '<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;overflow:hidden">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">'
           + '<b style="font-size:13px">' + esc(t(r.spec.ar, r.spec.en)) + '</b>'
           + '<span class="pill ' + pillCls + '">' + pts + '</span></div>'
-          + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:9px">'
-          + cellm('الفعلي', 'Actual', fmtKpi(r.spec, r.actual), true)
-          + cellm('الهدف', 'Target', fmtKpi(r.spec, r.spec.target, true), false)
-          + cellm('البيسلاين', 'Baseline', fmtKpi(r.spec, r.spec.baseline, true), false)
-          + cellm('الفارق عن الهدف', 'Gap to target', gapV, false)
-          + '</div>'
-          + '<div class="track" style="margin-top:9px"><div class="fill" style="width:' + barPct2 + '%;background:' + barCol + '"></div></div>'
+          + line('الفعلي', 'Actual', fmtKpi(r.spec, r.actual))
+          + line('الهدف', 'Target', fmtKpi(r.spec, r.spec.target, true))
+          + line('البيسلاين', 'Baseline', fmtKpi(r.spec, r.spec.baseline, true))
+          + line('الفارق عن الهدف', 'Gap to target', gapV)
+          + '<div class="track" style="margin-top:8px"><div class="fill" style="width:' + barPct2 + '%;background:' + barCol + '"></div></div>'
           + '</div>';
       }).join('') + '</div>'
 
