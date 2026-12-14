@@ -13,6 +13,12 @@ html,body{max-width:100%;overflow-x:hidden}
   .kpi .num{font-size:20px}
   .section{flex-wrap:wrap}
   table{min-width:520px}
+  table.kpiTable{min-width:0;width:100%}
+  table.kpiTable th:nth-child(5),table.kpiTable td:nth-child(5),
+  table.kpiTable th:nth-child(7),table.kpiTable td:nth-child(7),
+  table.kpiTable th:nth-child(8),table.kpiTable td:nth-child(8){display:none}
+  table.kpiTable td:first-child div{display:none}
+  table.kpiTable td,table.kpiTable th{padding:8px 5px;font-size:11px;white-space:normal}
 }
 </style>
 </head><body><div class="app"><aside class="side"><div class="brand">DARK STORE <small>OPERATIONS CONTROL TOWER</small></div><nav class="nav" id="nav"></nav><div class="sidefoot">Manual Operations Workspace<br>Server database · single sign-in</div></aside><main class="main"><header class="top"><div><h1 id="pageTitle">لوحة التحكم التنفيذية</h1><p id="pageSub">نظرة موحدة على أداء ومخاطر الدارك ستور</p></div><div class="actions"><button class="ghost lang" id="langBtn">EN</button><button class="ghost" onclick="window.print()">⎙ <span data-i="print">طباعة التقرير</span></button><button class="primary" id="addBtn">＋ <span data-i="add">إضافة سجل</span></button></div></header><section class="content"><div class="notice" id="demoNotice">البيانات محفوظة على الخادم — أدخل بيانات التشغيل الفعلية قبل الاعتماد على المؤشرات.</div><div class="filters"><select id="branchFilter"><option value="all">كل الفروع</option><option>QCA4 – Sheikh Zayed</option><option>QCD5 – October Gardens</option></select><select id="shiftFilter"><option value="all">كل الشيفتات</option><option>Morning</option><option>Between</option><option>Night</option></select><input type="date" id="dateFilter" aria-label="Date filter"><button class="ghost" id="clearFilters">إعادة ضبط الفلاتر</button></div><div id="view"></div></section></main></div><div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
