@@ -270,7 +270,7 @@ function scorecardView() {
 
     + '<div class="section"><div><h2>' + t('المؤشرات مقابل الهدف والبيسلاين', 'KPIs against target and baseline') + '</h2>'
     + '<p>' + t('الوزن: عند الهدف / عند البيسلاين', 'Weight shown as at target / at baseline') + '</p></div></div>'
-    + '<div class="tablewrap"><table><thead><tr>'
+    + '<div class="tablewrap"><table class="kpiTable"><thead><tr>'
     + '<th>' + t('المؤشر', 'KPI') + '</th><th class="num">' + t('الفعلي', 'Actual') + '</th><th class="num">' + t('الهدف', 'Target') + '</th>'
     + '<th class="num">' + t('البيسلاين', 'Baseline') + '</th><th class="num">' + t('الوزن', 'Weight') + '</th>'
     + '<th class="num">' + t('النقاط', 'Points') + '</th><th>' + t('التقدم', 'Progress') + '</th><th class="num">' + t('الفارق عن الهدف', 'Gap to target') + '</th>'
