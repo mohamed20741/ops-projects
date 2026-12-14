@@ -240,8 +240,10 @@ function scorecardView() {
     const s = scoreWeekClient(h);
     return '<tr><td>' + esc(weekLabel(h)) + '</td><td class="num"><b>' + fmt(s.earned) + '</b> / ' + fmt(KPI_MAX) + '</td>'
       + '<td class="num">' + fmt(s.lost) + '</td>'
-      + '<td><span class="pill ' + (s.earned >= 44 ? 'good' : s.earned >= KPI_FLOOR ? 'warning' : 'critical') + '">'
-      + (s.earned >= 44 ? t('قوي', 'Strong') : s.earned >= KPI_FLOOR ? t('فوق البيسلاين', 'Above baseline') : t('تحت البيسلاين', 'Below baseline')) + '</span></td></tr>';
+      + (function(){ const ratio = s.available ? s.earned / s.available : 0; const floorRatio = KPI_FLOOR / KPI_MAX;
+          const cls = ratio >= 0.8 ? 'good' : ratio >= floorRatio ? 'warning' : 'critical';
+          const txt = ratio >= 0.8 ? t('قوي', 'Strong') : ratio >= floorRatio ? t('فوق البيسلاين', 'Above baseline') : t('تحت البيسلاين', 'Below baseline');
+          return '<td><span class="pill ' + cls + '">' + txt + '</span></td></tr>'; })();
   }).join('');
 
   const options = kpiWeeks.slice().reverse().map((h) =>
@@ -255,7 +257,7 @@ function scorecardView() {
 
     + '<div class="grid">'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('النتيجة', 'Score') + '</div>'
-    + '<div class="num" style="color:' + (sc.earned >= 44 ? 'var(--green)' : sc.earned >= KPI_FLOOR ? 'var(--amber)' : 'var(--red)') + '">' + fmt(sc.earned) + '<span style="font-size:15px;color:var(--muted)"> / ' + fmt(KPI_MAX) + '</span></div>'
+    + '<div class="num" style="color:' + ((sc.available ? sc.earned / sc.available : 0) >= 0.8 ? 'var(--green)' : (sc.available ? sc.earned / sc.available : 0) >= KPI_FLOOR / KPI_MAX ? 'var(--amber)' : 'var(--red)') + '">' + fmt(sc.earned) + '<span style="font-size:15px;color:var(--muted)"> / ' + fmt(KPI_MAX) + '</span></div>'
     + '<div class="sub">' + esc(weekLabel(w)) + '</div></div><div class="bubble">◉</div></div></div>'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('أرضية البيسلاين', 'Baseline floor') + '</div><div class="num">' + fmt(KPI_FLOOR) + '</div>'
     + '<div class="sub">' + t('كل المؤشرات عند البيسلاين', 'All seven at baseline') + '</div></div><div class="bubble">▤</div></div></div>'
