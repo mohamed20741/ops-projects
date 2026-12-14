@@ -318,7 +318,7 @@ function scorecardView() {
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('أرضية البيسلاين', 'Baseline floor') + '</div><div class="num">' + fmt(KPI_FLOOR) + '</div>'
     + '<div class="sub">' + t('كل المؤشرات عند البيسلاين', 'All seven at baseline') + '</div></div><div class="bubble">▤</div></div></div>'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('نقاط مفقودة', 'Points lost') + '</div><div class="num" style="color:' + (sc.lost > 0 ? 'var(--red)' : 'var(--green)') + '">' + fmt(sc.lost) + '</div>'
-    + '<div class="sub">' + t('عن سقف 55', 'against the 55 ceiling') + '</div></div><div class="bubble">▼</div></div></div>'
+    + '<div class="sub">' + (KPI_MAX - sc.available > 0 ? '+' + fmt(KPI_MAX - sc.available) + ' ' + t('غير مقاس', 'not measured') : t('عن سقف 55', 'against the 55 ceiling')) + '</div></div><div class="bubble">▼</div></div></div>'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('مقارنة بالأسبوع السابق', 'Week over week') + '</div>'
     + '<div class="num" style="color:' + (delta === null ? 'var(--muted)' : delta >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (delta === null ? '—' : (delta >= 0 ? '+' : '') + fmt(delta)) + '</div>'
     + '<div class="sub">' + (prev ? esc(weekLabel(prev)) : t('لا يوجد أسبوع سابق', 'No earlier week')) + '</div></div><div class="bubble">◷</div></div></div>'
