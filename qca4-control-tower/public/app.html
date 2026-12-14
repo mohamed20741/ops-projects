@@ -311,7 +311,7 @@ function scorecardView() {
     + '<button class="ghost" onclick="exportKpiCSV()">⇩ CSV</button>'
     + '<button class="primary" onclick="openKpiForm()">＋ ' + t('إدخال / تعديل الأسبوع', 'Enter / edit week') + '</button></div></div>'
 
-    + '<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
+    + '<div class="grid">'
     + '<div class="card"><div class="kpi"><div><div class="label">' + t('النتيجة', 'Score') + '</div>'
     + '<div class="num" style="color:' + (sc.earned >= 44 ? 'var(--green)' : sc.earned >= KPI_FLOOR ? 'var(--amber)' : 'var(--red)') + '">' + fmt(sc.earned) + '<span style="font-size:15px;color:var(--muted)"> / ' + fmt(KPI_MAX) + '</span></div>'
     + '<div class="sub">' + esc(weekLabel(w)) + '</div></div><div class="bubble">◉</div></div></div>'
