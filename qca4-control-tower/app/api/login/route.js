@@ -22,6 +22,10 @@ export async function POST(req) {
     }
     const ok = await bcrypt.compare(password, r.rows[0].password_hash);
     if (!ok) return NextResponse.json({ error: 'بيانات الدخول غير صحيحة' }, { status: 401 });
+    await q('insert into records (kind, data) values ($1,$2)', [
+      'audit',
+      { actor: r.rows[0].email, action: 'LOGIN', entity: 'users', detail: 'sign-in', at: new Date().toISOString() },
+    ]);
     const token = await signSession(r.rows[0]);
     const res = NextResponse.json({ ok: true, email: r.rows[0].email });
     res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());

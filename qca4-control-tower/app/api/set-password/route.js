@@ -27,6 +27,10 @@ export async function POST(req) {
     const u = await q('update users set password_hash = $1 where email = $2 returning id, email', [pwHash, email]);
     if (u.rowCount === 0) return NextResponse.json({ error: 'لا يوجد مستخدم' }, { status: 500 });
     await q("delete from app_meta where key = 'setup_token'");
+    await q('insert into records (kind, data) values ($1,$2)', [
+      'audit',
+      { actor: email, action: 'PASSWORD SET', entity: 'users', detail: 'first sign-in setup', at: new Date().toISOString() },
+    ]);
     const session = await signSession(u.rows[0]);
     const res = NextResponse.json({ ok: true });
     res.cookies.set(SESSION_COOKIE, session, sessionCookieOptions());
