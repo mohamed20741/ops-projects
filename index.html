@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Elsayed · Operations &amp; logistics</title>
-<meta name="description" content="Operations and logistics profile: warehouse and fulfilment leadership, plus working software for retail and warehouse teams.">
+<meta name="description" content="Operations and logistics supervisor: warehouse and fulfilment leadership, and the systems he builds himself to run them.">
 <link rel="canonical" href="https://mohamed20741.github.io/ops-projects/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Elsayed · Operations and logistics">
 <meta property="og:title" content="Mohamed Elsayed · Operations and logistics">
-<meta property="og:description" content="Warehouse and fulfilment leadership, plus working software: a cashier and branch stock app, a multi-location inventory platform, and the dashboards operations managers ask for.">
+<meta property="og:description" content="Warehouse and fulfilment leadership, and the systems he builds himself: a cashier and branch stock app, a multi-location inventory platform, and the KPI dashboards his teams report from.">
 <meta property="og:url" content="https://mohamed20741.github.io/ops-projects/">
 <meta property="og:image" content="https://mohamed20741.github.io/ops-projects/preview.png">
 <meta property="og:image:secure_url" content="https://mohamed20741.github.io/ops-projects/preview.png">
@@ -19,14 +19,34 @@
 <meta property="og:image:alt" content="Mohamed Elsayed, operations and logistics: warehouse leadership and the tools he built">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohamed Elsayed · Operations and logistics">
-<meta name="twitter:description" content="Warehouse and fulfilment leadership, plus working software: a cashier and branch stock app, a multi-location inventory platform, and the dashboards operations managers ask for.">
+<meta name="twitter:description" content="Warehouse and fulfilment leadership, and the systems he builds himself: a cashier and branch stock app, a multi-location inventory platform, and the KPI dashboards his teams report from.">
 <meta name="twitter:image" content="https://mohamed20741.github.io/ops-projects/preview.png">
 <style>
+  /* Default is the original dark look. The light theme and the five accent
+     colours are chosen in the header and remembered in localStorage. */
   :root{
+    color-scheme:dark;
     --bg:#0e1116;--panel:#151b23;--panel2:#1b2330;--line:#242c38;
-    --ink:#e9eef5;--muted:#9aa8ba;--accent:#e0483c;--ok:#2f9e6e;
+    --ink:#e9eef5;--muted:#9aa8ba;--li:#cfd8e3;--li2:#c8d2de;--ok:#2f9e6e;
+    --accent:#e0483c;--accent-fill:#c9382c;--accent-ink:#ffffff;
     --radius:14px;--max:1060px;
   }
+  html[data-theme="light"]{
+    color-scheme:light;
+    --bg:#f6f8fb;--panel:#ffffff;--panel2:#eef2f7;--line:#d7dee8;
+    --ink:#101720;--muted:#53617a;--li:#2e3a4a;--li2:#2e3a4a;--ok:#1f7a52;
+    --accent:#c9382c;--accent-fill:#c9382c;--accent-ink:#ffffff;
+  }
+  html[data-accent="red"]{--accent:#e0483c;--accent-fill:#c9382c;--accent-ink:#fff}
+  html[data-accent="teal"]{--accent:#3fa2b3;--accent-fill:#246e7c;--accent-ink:#fff}
+  html[data-accent="navy"]{--accent:#5f96cc;--accent-fill:#1b3a5c;--accent-ink:#fff}
+  html[data-accent="green"]{--accent:#3fae70;--accent-fill:#26774b;--accent-ink:#fff}
+  html[data-accent="amber"]{--accent:#e8b93b;--accent-fill:#e8b93b;--accent-ink:#16181d}
+  html[data-theme="light"][data-accent="red"]{--accent:#c9382c}
+  html[data-theme="light"][data-accent="teal"]{--accent:#1f6b78}
+  html[data-theme="light"][data-accent="navy"]{--accent:#1b3a5c}
+  html[data-theme="light"][data-accent="green"]{--accent:#26774b}
+  html[data-theme="light"][data-accent="amber"]{--accent:#8a6410}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink)}
   body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Noto Naskh Arabic",sans-serif;-webkit-font-smoothing:antialiased}
@@ -35,7 +55,7 @@
   .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
   header{padding:34px 0 0}
   .id{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .mark{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:700}
+  .mark{width:44px;height:44px;border-radius:12px;background:var(--accent-fill);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
   h1{font-size:20px;margin:0;letter-spacing:-.01em}
   .role{color:var(--muted);font-size:13.5px}
   nav.tabs{
@@ -76,11 +96,12 @@
   .grid .card p{margin:0;color:var(--muted);font-size:14.5px}
   .grid .card h4{margin:0 0 6px;font-size:16.5px}
   ul{margin:0;padding-left:18px}
-  li{margin:6px 0;color:#cfd8e3}
+  li{margin:6px 0;color:var(--li)}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
   .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 10px}
   .btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:14px}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink);font-weight:600}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
   .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
   .note{color:var(--muted);font-size:13px}
   .shots{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:20px}
@@ -89,7 +110,7 @@
   .job{border-left:2px solid var(--line);padding:0 0 18px 16px;margin-left:4px}
   .job b{display:block}
   .job .meta{color:var(--muted);font-size:13px}
-  .job p{margin:6px 0 0;color:#c8d2de;font-size:14.5px}
+  .job p{margin:6px 0 0;color:var(--li2);font-size:14.5px}
   footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:13px}
   .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:8px}
   .app{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
@@ -100,8 +121,33 @@
   .app .go{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink)}
   .app .badge{display:inline-block;vertical-align:middle;margin-inline-start:8px;font-size:11.5px;font-weight:600;
     border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:2px 9px;letter-spacing:0}
+  .prefs{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .swatches{display:flex;align-items:center;gap:7px}
+  .swatch{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid var(--line);
+    background:var(--sw);cursor:pointer;transition:transform .12s ease}
+  .swatch:hover{transform:scale(1.12)}
+  .swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel)}
+  .swatch:focus-visible,.mode:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .mode{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);
+    color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+  .mode:hover{border-color:var(--accent)}
+  .mode .ico{font-size:14px;line-height:1}
   @media (max-width:720px){.shots.two{grid-template-columns:1fr}}
+  @media (max-width:560px){
+    .prefs{margin-left:0;width:100%;justify-content:flex-start;gap:10px;padding-top:2px}
+    .swatch{width:24px;height:24px}
+    .cta .btn{flex:1 1 auto;text-align:center}
+  }
 </style>
+<script>
+/* Applied before first paint so the saved theme does not flash. */
+try{
+  var d=document.documentElement;
+  if(localStorage.getItem('ops-theme')==='light')d.setAttribute('data-theme','light');
+  var a=localStorage.getItem('ops-accent');
+  if(a&&/^(red|teal|navy|green|amber)$/.test(a))d.setAttribute('data-accent',a);
+}catch(e){}
+</script>
 </head>
 <body>
 
@@ -112,6 +158,18 @@
       <div>
         <h1>Mohamed Elsayed Abdelazeem</h1>
         <div class="role">Operations &amp; logistics · Cairo, Egypt</div>
+      </div>
+      <div class="prefs">
+        <div class="swatches" role="group" aria-label="Theme colour">
+          <button type="button" class="swatch" data-accent="red" style="--sw:#e0483c" aria-pressed="true" aria-label="Red theme" title="Red"></button>
+          <button type="button" class="swatch" data-accent="teal" style="--sw:#2a7f8f" aria-pressed="false" aria-label="Teal theme" title="Teal"></button>
+          <button type="button" class="swatch" data-accent="navy" style="--sw:#1b3a5c" aria-pressed="false" aria-label="Navy theme" title="Navy"></button>
+          <button type="button" class="swatch" data-accent="green" style="--sw:#2f8f5b" aria-pressed="false" aria-label="Green theme" title="Green"></button>
+          <button type="button" class="swatch" data-accent="amber" style="--sw:#e8b93b" aria-pressed="false" aria-label="Amber theme" title="Amber"></button>
+        </div>
+        <button type="button" class="mode" id="modeBtn" aria-pressed="false" aria-label="Switch to light mode">
+          <span class="ico" id="modeIco" aria-hidden="true">☾</span><span id="modeLbl">Dark</span>
+        </button>
       </div>
     </div>
     <nav class="tabs" aria-label="Sections">
@@ -128,11 +186,12 @@
 <main class="wrap">
 
   <section class="panel" id="overview">
-    <h2>I run warehouse operations, and I build the tools they need.</h2>
-    <p class="lede">Seven years across 3PL, e-commerce fulfilment, omni-channel distribution and last-mile delivery, in Egypt and Saudi Arabia. I lead teams on the floor and build the working software behind them: five live apps for retail, clinics and pharmacies, and the dashboards operations managers ask for.</p>
+    <h2>I run warehouse operations, and I build the systems my teams work in.</h2>
+    <p class="lede">Seven years in 3PL, e-commerce fulfilment, omni-channel distribution and last-mile delivery, in Egypt and Saudi Arabia. I lead teams on the floor, and I build the working systems behind them myself: KPI dashboards and trackers in Google Sheets, Apps Script and AppSheet, plus five live apps for retail, clinics and pharmacies.</p>
     <p class="ar">سبع سنوات في تشغيل المخازن والتنفيذ والتوزيع في مصر والسعودية، مع أدوات عملية بنيتها بنفسي لتشغيل الفرق.</p>
     <div class="cta">
-      <a class="btn primary" href="#apps">See the apps</a>
+      <a class="btn primary" href="Mohamed-Elsayed-Abdelazeem-CV.pdf" download="Mohamed-Elsayed-Abdelazeem-CV.pdf">Download CV (PDF)</a>
+      <a class="btn" href="#apps">See the apps</a>
       <a class="btn" href="#contact">Contact</a>
     </div>
 
@@ -156,8 +215,8 @@
     <div class="grid">
       <div class="card"><h4>Warehouse &amp; fulfilment</h4><p>Inbound, putaway, picking, packing and dispatch; inventory control and cycle counting; 3PL coordination; omni-channel distribution and procurement.</p></div>
       <div class="card"><h4>People &amp; performance</h4><p>Team leadership, coaching and evaluation; SOP development and quality checks; cycle time, accuracy and productivity KPIs; process improvement and reporting.</p></div>
-      <div class="card"><h4>Systems</h4><p>SAP MM, ERP and WMS. Automation with Make.com, Zapier, Apps Script and AppSheet. Reporting in Power BI, Google Sheets and KPI dashboards.</p></div>
-      <div class="card"><h4>Education</h4><p>B.Sc. Physics and Computer Science, Ain Shams University, 2017. Google Project Management Certificate (2023), Six Sigma Yellow Belt (2022), Supply Chain Management (2021). Arabic native, English professional working proficiency.</p></div>
+      <div class="card"><h4>Systems</h4><p>SAP (three months' exposure), Microsoft Dynamics, EXCEED and Retail Pro, plus Amazon's own dark-store system. Automation with Make.com, Zapier, Apps Script and AppSheet. Reporting in Power BI (working knowledge), Google Sheets and KPI dashboards.</p></div>
+      <div class="card"><h4>Education</h4><p>B.Sc. Physics and Computer Science, Ain Shams University, 2016. Google Project Management Certificate (2023), Six Sigma Yellow Belt (2022), Supply Chain Management (2021). Arabic native, English practical working proficiency.</p></div>
     </div>
   </section>
 
@@ -277,7 +336,10 @@
       <a class="btn" href="https://www.linkedin.com/in/mohamed-elsayed-abdelazeem">LinkedIn profile</a>
     </div>
     <h3>CV</h3>
-    <p class="lede">A full CV with dates, scope and references is available on request at the email above.</p>
+    <p class="lede">Two pages: experience, scale and the systems I work in on page 1, selected digital operations projects on page 2.</p>
+    <div class="cta">
+      <a class="btn primary" href="Mohamed-Elsayed-Abdelazeem-CV.pdf" download="Mohamed-Elsayed-Abdelazeem-CV.pdf">Download the CV (PDF)</a>
+    </div>
   </section>
 
 </main>
@@ -289,5 +351,39 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var root=document.documentElement;
+  var modeBtn=document.getElementById('modeBtn');
+  var modeLbl=document.getElementById('modeLbl');
+  var modeIco=document.getElementById('modeIco');
+  var swatches=[].slice.call(document.querySelectorAll('.swatch'));
+  function paint(){
+    var light=root.getAttribute('data-theme')==='light';
+    modeBtn.setAttribute('aria-pressed',light?'true':'false');
+    modeBtn.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+    modeLbl.textContent=light?'Light':'Dark';
+    modeIco.textContent=light?'☀':'☾';
+    var cur=root.getAttribute('data-accent')||'red';
+    swatches.forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-accent')===cur?'true':'false');
+    });
+  }
+  modeBtn.addEventListener('click',function(){
+    var light=root.getAttribute('data-theme')==='light';
+    if(light){root.removeAttribute('data-theme');}else{root.setAttribute('data-theme','light');}
+    try{localStorage.setItem('ops-theme',light?'dark':'light');}catch(e){}
+    paint();
+  });
+  swatches.forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-accent',b.getAttribute('data-accent'));
+      try{localStorage.setItem('ops-accent',b.getAttribute('data-accent'));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
 </body>
   </html>
