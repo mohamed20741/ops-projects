@@ -332,6 +332,12 @@ try{
 
   <section class="panel" id="projects">
     <h2>Projects &amp; development</h2>
+    <h3>Systems built and run</h3>
+    <div class="grid">
+      <div class="card"><h4>Dark store operations control tower</h4><p>An operations control tower for a dark store that puts the day's numbers in one place: orders late against the pick slot, recruitment and manpower against the shift requirement, rack safety checks, expiry control, corrective actions with an owner and a due date, an audit log of who changed what, and a branch directory. On top of it sits the weekly KPI scorecard: the seven store KPIs, each with a target, a baseline and a weight, scored out of 55 against a baseline floor of 33, entered week by week. It replaced a single HTML dashboard file and a KPI spreadsheet updated by hand, and it reads the store's own sheets. Arabic first with an English toggle, CSV export and print.</p></div>
+      <div class="card"><h4>Late slam and skip-short follow-up</h4><p>Two error streams that used to live in separate files. Late slam: the orders that missed their pick slot are rebuilt against picking capacity by hour and by branch, with the picker's card next to them, so the cause is either volume the shift could not absorb or a specific pick. Skips and shorts: the daily export is taken in and written to raw data tabs, so a missing item or a short pick is counted once and followed to its cause instead of being retyped. Both feed the corrective-action list in the control tower. Built on Apps Script over the store's sheets.</p></div>
+    </div>
+    <h3>Proposals submitted</h3>
     <p class="lede">Process and system proposals I wrote and submitted: the problem, what I proposed, and where each one stands. Descriptions follow the submitted documents; an outcome is stated only where there was a documented reply.</p>
     <div class="grid">
       <div class="card"><h4>Headcount model from volume growth</h4><p>Staffing had not been re-based after inbound volume grew. I built a model comparing a baseline period with the latest seven days of site data: inbound units up 58.7%, outbound units up 13.8%, late dispatches down from 4.9% to 3.0%. Converting volume to associate-hours at 85% utilisation and adding one contingency head gave a requirement of 25 associates against a current headcount of 15, an increase of 10. Submitted to the operations manager, September 2026.</p></div>
