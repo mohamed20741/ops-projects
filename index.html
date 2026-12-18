@@ -81,6 +81,7 @@
   body:has(#sandouq:target) nav.tabs a.tab[href="#sandouq"],
   body:has(#raseed:target) nav.tabs a.tab[href="#raseed"],
   body:has(#tools:target) nav.tabs a.tab[href="#tools"],
+  body:has(#projects:target) nav.tabs a.tab[href="#projects"],
   body:has(#contact:target) nav.tabs a.tab[href="#contact"]{background:var(--panel2);border-color:var(--line);color:var(--ink)}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   h2{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
@@ -178,6 +179,7 @@ try{
       <a class="tab" href="#sandouq">Sandouq · صندوق</a>
       <a class="tab" href="#raseed">Raseed · رصيد</a>
       <a class="tab" href="#tools">Dashboards &amp; tools</a>
+      <a class="tab" href="#projects">Projects &amp; development</a>
       <a class="tab" href="#contact">Contact &amp; CV</a>
     </nav>
   </div>
@@ -325,6 +327,22 @@ try{
       <div class="card"><h4>Carrier cost &amp; invoice reconciliation</h4><p>Every shipment matched against the contracted carrier tariff, so weight and price differences surface by service type and weight band instead of hiding inside an invoice.</p></div>
       <div class="card"><h4>Fulfilment partner SOP</h4><p>Batch shipping by stock movement, dead-stock withdrawal, a three-copy delivery note signed by the driver, quality checks at loading, and smart loading to cut trips; then the invoice-to-payment cycle.</p></div>
       <div class="card"><h4>Store policies &amp; the return path</h4><p>Shipping and returns policies for three storefronts on Salla, Zid and Shopify, with a 7-day return window, a return-request form that feeds the operations queue, and a returns portal where the customer enters their order number.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="projects">
+    <h2>Projects &amp; development</h2>
+    <p class="lede">Process and system proposals I wrote and submitted: the problem, what I proposed, and where each one stands. Descriptions follow the submitted documents; an outcome is stated only where there was a documented reply.</p>
+    <div class="grid">
+      <div class="card"><h4>Headcount model from volume growth</h4><p>Staffing had not been re-based after inbound volume grew. I built a model comparing a baseline period with the latest seven days of site data: inbound units up 58.7%, outbound units up 13.8%, late dispatches down from 4.9% to 3.0%. Converting volume to associate-hours at 85% utilisation and adding one contingency head gave a requirement of 25 associates against a current headcount of 15, an increase of 10. Submitted to the operations manager, September 2026.</p></div>
+      <div class="card"><h4>Self-sealing bags to remove the orange seal</h4><p>Every packed bag needed a separate orange seal, adding three to five seconds per package, a second consumable to buy, store and replenish, and an extra step in the workflow. I proposed moving to self-sealing bags with a peel-and-seal strip: the associate removes the release liner and folds the flap, so sealing is one step instead of two and the seal disappears as a consumable. Modelled at a million packages a month, the time saving is around 1,100 labour hours monthly. Submitted with a supplier evaluation, cost comparison and pilot plan, September 2026.</p></div>
+      <div class="card"><h4>PDA photo capture for inventory removal and damaged items</h4><p>Removal and damaged transactions were recorded without evidence, so a wrong removal reason turned into a repeated investigation and left no audit trail. I proposed a mandatory photo step in the handheld workflow: after scanning the item and bin and choosing reason, sub-reason and quantity, the associate takes a live photo stored against the item, bin, associate ID, timestamp and the transaction. The goal was accurate removal reasons, fewer incorrect removals and evidence for audits and vendor claims. Submitted July 2026.</p></div>
+      <div class="card"><h4>Tote viewer on the handheld</h4><p>Every received tote had to be compared by hand against a spreadsheet, which was slow and allowed a tote to be received at the wrong branch. I proposed a tote viewer: the associate scans the tote and sees the receiving or transshipment ID, the destination branch and the tote status, and the system shows an error when the tote is not assigned to the receiving branch. Submitted August 2026; the operations manager replied that she would take it forward with the relevant team.</p></div>
+      <div class="card"><h4>Order status and history report</h4><p>The site summary did not confirm the final status of an order, so cancellations in preparation, dispatcher scan failures and orders stuck awaiting dispatch were hard to separate. I proposed a detailed order status and history report that classifies each order as delivered, dispatched, cancelled by the customer, cancelled in preparation, failed at dispatcher handover or returned, with a full timestamped history and the cancellation or exception reason, delivered inside the store management system or as an automated daily report. Submitted with a written requirements document, August 2026.</p></div>
+      <div class="card"><h4>Discrepancy columns on inbound dashboards</h4><p>Reconciling expected against received quantities meant opening each purchase order or transshipment on its own. I proposed three columns on the vendor purchase order dashboard and the inbound transshipments dashboard, placed next to the percentage received: expected quantity, received quantity and the difference between them, so shortages and overages are visible on the main screen. Submitted August 2026.</p></div>
+      <div class="card"><h4>Consolidation by picking</h4><p>The same item was spread over several locations, so pickers searched the system and travelled between locations, and older stock risked expiring. I proposed a consolidation process: the operator scans the item, the system lists every location holding it, analyses quantity and expiry dates and generates a guided consolidation task under first-expiry-first-out. It cuts manual searching, reduces the number of locations per item and protects picking speed and stock accuracy. Submitted with a process document, August 2026.</p></div>
+      <div class="card"><h4>Reject item at the unpack stage</h4><p>A damaged return went receive, then unpack, then a follow-up location, then a separate removal, so an item already known to be damaged was handled several times. I proposed a reject action inside the unpack stage itself, so the item is flagged as damaged at the point of unpacking and skips the removal stage, turning several touches into one. Submitted September 2026.</p></div>
+      <div class="card"><h4>Ad hoc type field and reporting</h4><p>Ad hoc tasks were logged without a standard type, so workload could not be categorised, filtered or reported for staffing decisions. I proposed a mandatory type dropdown on the ad hoc entry form with three values (extra transshipment, cancelled orders, inventory), plus a report by type, branch and date showing the count of tasks, time spent per type, trend analysis and Excel export. Submitted with a field-definition mock-up and reporting requirements, November 2026.</p></div>
     </div>
   </section>
 
