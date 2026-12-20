@@ -5,8 +5,16 @@
       "destination": "/api/stats"
     },
     {
+      "source": "/go/:channel/",
+      "destination": "/api/go?channel=:channel"
+    },
+    {
       "source": "/go/:channel",
       "destination": "/api/go?channel=:channel"
+    },
+    {
+      "source": "/go/",
+      "destination": "/api/go?channel=direct"
     },
     {
       "source": "/go",
