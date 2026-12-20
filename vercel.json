@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    {
+      "source": "/go/stats",
+      "destination": "/api/stats"
+    },
+    {
+      "source": "/go/:channel",
+      "destination": "/api/go?channel=:channel"
+    },
+    {
+      "source": "/go",
+      "destination": "/api/go?channel=direct"
+    }
+  ],
+  "functions": {
+    "api/go.js": {
+      "maxDuration": 10
+    },
+    "api/stats.js": {
+      "maxDuration": 10
+    }
+  },
+  "regions": [
+    "fra1"
+  ]
+}
